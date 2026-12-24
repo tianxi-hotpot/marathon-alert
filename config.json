@@ -1,0 +1,293 @@
+{
+  "filters": {
+    "regions": [],
+    "distances": [],
+    "aims_only": false,
+    "min_cutoff_hours": null
+  },
+  "discovery": [
+    {
+      "name": "跑者廣場",
+      "url": "http://www.taipeimarathon.org.tw/contest.aspx"
+    }
+  ],
+  "races": [
+    {
+      "id": "freeway",
+      "name": "南山臺北國道馬拉松",
+      "urls": [
+        "https://www.taipeifreewaymarathon.com/pages.php?id=2"
+      ],
+      "region": "北部",
+      "distances": [
+        "full",
+        "half"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-03-07"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": "2027-01-07",
+      "lottery": null,
+      "note": "比賽日各來源有 3/7 與 3/14，請以官網核對；報名截止取自第三方整理"
+    },
+    {
+      "id": "eva",
+      "name": "長榮航空馬拉松",
+      "urls": [
+        "https://www.evaairrun.com"
+      ],
+      "region": "北部",
+      "distances": [
+        "full",
+        "half"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-10-24"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": ""
+    },
+    {
+      "id": "china-airlines",
+      "name": "華航星空夜跑",
+      "urls": [
+        "https://cimarathon.china-airlines.com"
+      ],
+      "region": "北部",
+      "distances": [
+        "half"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-10-30"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": ""
+    },
+    {
+      "id": "tianzhong",
+      "name": "田中馬拉松",
+      "urls": [
+        "https://www.tianzhongmarathon.com"
+      ],
+      "region": "中部",
+      "distances": [
+        "full"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-11-13"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": ""
+    },
+    {
+      "id": "hsinchu",
+      "name": "新竹城市馬拉松",
+      "urls": [
+        "https://hsinchucitymarathon.com"
+      ],
+      "region": "北部",
+      "distances": [],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-11-21"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": ""
+    },
+    {
+      "id": "taipei",
+      "name": "臺北馬拉松",
+      "urls": [
+        "https://www.taipeicitymarathon.com"
+      ],
+      "region": "北部",
+      "distances": [
+        "full",
+        "half"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-12-19"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": ""
+    },
+    {
+      "id": "scb",
+      "name": "渣打臺北公益馬拉松",
+      "urls": [
+        "https://scbmarathon2024.com/race-category.html"
+      ],
+      "region": "北部",
+      "distances": [
+        "full",
+        "half"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-01-10"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": "本屆已截止，盯下一屆；網址可能隨屆次更換"
+    },
+    {
+      "id": "kaohsiung",
+      "name": "高雄富邦馬拉松",
+      "urls": [
+        "https://www.khm.com.tw"
+      ],
+      "region": "南部",
+      "distances": [
+        "full",
+        "half"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": "本屆已截止"
+    },
+    {
+      "id": "kinmen",
+      "name": "金門馬拉松",
+      "urls": [
+        "https://www.sportsnet.org.tw/"
+      ],
+      "region": "離島",
+      "distances": [
+        "full",
+        "half"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-01-17"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": "本屆已截止；監控主辦協會首頁"
+    },
+    {
+      "id": "tainan-intl",
+      "name": "臺南國際馬拉松",
+      "urls": [
+        "https://aims-worldrunning.org/races/10436.html"
+      ],
+      "region": "南部",
+      "distances": [
+        "full",
+        "half"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-01-17"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": "尚未找到官網，暫時盯 AIMS 頁面（只能看比賽日），找到後請換網址"
+    },
+    {
+      "id": "tainan-half",
+      "name": "臺南古都半程馬拉松",
+      "urls": [
+        "https://www.tainanhalfmarathon.com"
+      ],
+      "region": "南部",
+      "distances": [
+        "half"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-03-07"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": "本屆已額滿"
+    },
+    {
+      "id": "wanjinshi",
+      "name": "萬金石馬拉松",
+      "urls": [
+        "https://wanjinshi-marathon.com.tw/"
+      ],
+      "region": "北部",
+      "distances": [
+        "full"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [
+        "2027-03-21"
+      ],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": "本屆抽籤已公布"
+    },
+    {
+      "id": "taichung",
+      "name": "麗晨臺中國際馬拉松",
+      "urls": [
+        "https://aims-worldrunning.org/countries/23.html"
+      ],
+      "region": "中部",
+      "distances": [
+        "full"
+      ],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": "尚未確認官網與下屆日期，找到後請換網址"
+    }
+  ]
+}
