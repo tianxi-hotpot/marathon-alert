@@ -50,9 +50,12 @@ def check_race(race, state, today, fetch):
             continue
         s["fails"] = 0
         hits = list(dict.fromkeys(x[:200] for x in lines if KEYWORDS.search(x) and informative(x)))
+        hits = [x for x in hits if not dates.expired(x, today)]
         first = s["seen"] is None
         new = [x for x in hits if x not in (s["seen"] or [])]
         s["seen"] = ((s["seen"] or []) + new)[-500:]
+        if first:  # 第一次只寄寫明未來日期的，避免整批舊公告
+            new = [x for x in new if dates.has_future(x, today)]
         for line in new:
             day = dates.opening_date(line, today)
             if day:
@@ -69,8 +72,10 @@ def check_discovery(source, state, today, fetch):
     url = source["url"]
     s = state["discovery"].setdefault(url, {"seen": None, "fails": 0})
     try:
-        _, links = web.parse(fetch(url), url)
-        names = list(dict.fromkeys(t for t, _ in links if RACE_NAME.search(t)))
+        from .listing import parse_runner
+        names = list(dict.fromkeys(
+            x["name"] for x in parse_runner(fetch(url), today)
+            if RACE_NAME.search(x["name"]) and not dates.ENDED.search(x["signup"])))
         if not names:
             raise RuntimeError("找不到任何賽事名稱（網站可能改版）")
     except Exception as e:
@@ -117,7 +122,9 @@ def run(config, state, today, fetch=web.fetch):
     for src in config.get("discovery", []):
         messages += check_discovery(src, state, today, fetch)
     messages += reminders(races, state, today)
-    for c in calendar_file.conflicts(races, today):
+    still_open = [r for r in races if not re.search("已截止|已額滿|抽籤已公布", r.get("note", ""))
+                  and not (r.get("reg_close") and r["reg_close"] < today.isoformat())]
+    for c in calendar_file.conflicts(still_open, today):
         if c not in state["conflicts"]:
             state["conflicts"].append(c)
             messages.append("📅 " + c)

@@ -26,3 +26,37 @@ def opening_date(line, today):
     except ValueError:
         return None
     return found if found >= today else None
+
+
+ENDED = re.compile(r"已截止|已結束|已額滿|報名額滿$|圓滿落幕")
+
+
+def all_dates(line):
+    """句子裡的所有日期。沒寫年份的沿用同一句中最近寫出的年份。"""
+    found, year = [], None
+    for m in PATTERN.finditer(line):
+        if m["y"]:
+            year = int(m["y"]) + (1911 if int(m["y"]) < 1911 else 0)
+        found.append((year, int(m["m"]), int(m["d"])))
+    first = next((y for y, _, _ in found if y), None)
+    out = []
+    for y, mon, d in found:
+        try:
+            out.append(date(y or first, mon, d) if (y or first) else None)
+        except ValueError:
+            pass
+    return out
+
+
+def expired(line, today):
+    """日期全部過了，或寫明已結束且沒有未來日期。無法判斷的一律保留。"""
+    days = all_dates(line)
+    if any(d and d >= today for d in days):
+        return False
+    if ENDED.search(line):
+        return True
+    return bool(days) and all(d is not None for d in days)
+
+
+def has_future(line, today):
+    return any(d and d >= today for d in all_dates(line))
