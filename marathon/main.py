@@ -135,13 +135,18 @@ def send(text):
     token, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (token and chat):
         raise SystemExit("缺少 TELEGRAM_TOKEN 或 TELEGRAM_CHAT_ID（想先試跑請加 --dry-run）")
-    for i in range(0, len(text), 4000):
-        data = urllib.parse.urlencode({"chat_id": chat, "text": text[i:i + 4000],
-                                       "disable_web_page_preview": "true"}).encode()
+    failed = 0
+    for one in filter(None, (x.strip() for x in chat.split(","))):  # 多個收件者用逗號分隔
         try:
-            urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=30).close()
+            for i in range(0, len(text), 4000):
+                data = urllib.parse.urlencode({"chat_id": one, "text": text[i:i + 4000],
+                                               "disable_web_page_preview": "true"}).encode()
+                urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=30).close()
         except Exception as e:
-            raise SystemExit(f"Telegram 傳送失敗：{type(e).__name__}")  # 不印網址，避免洩漏 token
+            failed += 1  # 一個失敗仍繼續傳給其他人；不印網址與 id
+            print(f"Telegram 傳送失敗：{type(e).__name__}")
+    if failed:
+        raise SystemExit(f"有 {failed} 個收件者傳送失敗，請檢查 TELEGRAM_CHAT_ID")
 
 
 def main():
