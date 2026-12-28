@@ -269,7 +269,7 @@ input[type=search]{flex:1;min-width:180px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tabs button{font:inherit;padding:6px 14px;border:1px solid #8888;border-radius:20px;background:transparent;color:inherit;cursor:pointer}.tabs button.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .day{font-weight:700}.meta,small{opacity:.75;font-size:.88rem}
 </style></head><body>
-<p><a href="gear.html">👟⌚ 跑鞋與手錶比較 →</a></p>
+<p><a href="history.html">📅 歷年賽事 →</a>　<a href="gear.html">👟⌚ 跑鞋與手錶比較 →</a></p>
 <h1>台灣運動賽事</h1>
 <small>__NOTE__</small>
 <h2>口袋名單：官網公告</h2>
@@ -401,6 +401,10 @@ def main():
     path.write_text(json.dumps(seen, ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "index.html").write_text(render(races, note, sites), encoding="utf-8")
+    from . import history
+    past = history.add(history.load(), races, today)
+    history.save(past)
+    history.build(past, today)
     print("合併後", len(races))
 
 

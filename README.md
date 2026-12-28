@@ -62,3 +62,7 @@ repository 必須是公開的 Google 才讀得到（內容只有公開賽事資�
 ## 跑鞋與手錶（docs/gear.html）
 - 型號清單在 gear.json，新一代推出後手動修改。
 - 新品消息：每天讀 marathon/gear.py 裡的 FEEDS（英文評測網站），有新文章才發 Telegram。
+
+## 歷年賽事（docs/history.html）
+- data/history.json 存 2023 年起的紀錄（來自跑者廣場的歷史賽事查詢），每天更新會自動累積。
+- 要補抓其他年份：python -m marathon.history 2022
