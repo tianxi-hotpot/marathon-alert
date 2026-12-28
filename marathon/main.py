@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta
@@ -187,21 +188,30 @@ def run(config, state, today, fetch=web.fetch, manual=None):
 
 
 def send(text):
+    """傳給所有收件者，回傳失敗的是第幾個；全部失敗才中止。"""
     token, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (token and chat):
         raise SystemExit("缺少 TELEGRAM_TOKEN 或 TELEGRAM_CHAT_ID（想先試跑請加 --dry-run）")
-    failed = 0
-    for one in filter(None, (x.strip() for x in chat.split(","))):  # 多個收件者用逗號分隔
+    chats = [x.strip() for x in chat.split(",") if x.strip()]  # 多個收件者用逗號分隔
+    failed = []
+    for n, one in enumerate(chats, 1):
         try:
             for i in range(0, len(text), 4000):
                 data = urllib.parse.urlencode({"chat_id": one, "text": text[i:i + 4000],
                                                "disable_web_page_preview": "true"}).encode()
                 urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=30).close()
         except Exception as e:
-            failed += 1  # 一個失敗仍繼續傳給其他人；不印網址與 id
-            print(f"Telegram 傳送失敗：{type(e).__name__}")
-    if failed:
-        raise SystemExit(f"有 {failed} 個收件者傳送失敗，請檢查 TELEGRAM_CHAT_ID")
+            failed.append(n)  # 不印網址與 id，只印 Telegram 回的原因
+            reason = type(e).__name__
+            if isinstance(e, urllib.error.HTTPError):
+                try:
+                    reason = f"{e.code} {json.load(e)['description']}"
+                except Exception:
+                    reason = str(e.code)
+            print(f"Telegram 第 {n} 個收件者（共 {len(chats)} 個）傳送失敗：{reason}", flush=True)
+    if len(failed) == len(chats):
+        raise SystemExit("所有收件者都傳送失敗，請檢查 TELEGRAM_TOKEN 和 TELEGRAM_CHAT_ID")
+    return failed
 
 
 def main():
@@ -220,8 +230,12 @@ def main():
     manual = json.loads((ROOT / "extra.json").read_text(encoding="utf-8"))
     messages, ics = run(config, state, today, fetch, manual=manual)
     messages += gear.news(state, fetch)
+    failed = set()
     for m in messages:
-        print(m, end="\n\n") if dry else send(m)
+        if dry:
+            print(m, end="\n\n")
+        else:
+            failed.update(send(m))
     print(f"{today} 完成，{len(messages)} 則通知")
     if not dry:  # 全部送出後才存檔，傳送失敗的消息下次會再送
         path.parent.mkdir(exist_ok=True)
@@ -229,6 +243,8 @@ def main():
         (ROOT / "docs").mkdir(exist_ok=True)
         (ROOT / "docs" / "calendar.ics").write_bytes(ics.encode("utf-8"))
         gear.build(state)
+    if failed:  # 成功的人已收到，狀態照存；仍亮紅燈提醒
+        raise SystemExit(f"第 {sorted(failed)} 個收件者沒收到，原因見上方")
 
 
 if __name__ == "__main__":
