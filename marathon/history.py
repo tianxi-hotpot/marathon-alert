@@ -77,9 +77,10 @@ PAGE = """<!doctype html>
 :root{color-scheme:light dark}
 body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:16px;line-height:1.5}
 h1{font-size:1.5rem;margin:.2em 0}
-input,select{font:inherit;padding:6px 8px;border:1px solid #8888;border-radius:6px;background:transparent;color:inherit}
+input,select,button{font:inherit;padding:6px 8px;border:1px solid #8888;border-radius:6px;background:transparent;color:inherit}
 option{color:initial}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}input{flex:1;min-width:180px}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:16px 0}button:disabled{opacity:.35}
 .race{padding:10px 0;border-bottom:1px solid #8883}.meta,small{opacity:.75;font-size:.88rem}
 </style></head><body>
 <p><a href="index.html">← 賽事</a></p>
@@ -91,23 +92,30 @@ option{color:initial}
 <select id="cat"><option value="">全部類型</option><option value="run">路跑</option><option value="trail">越野跑</option><option value="tri">鐵人三項</option><option value="bike">自行車</option><option value="swim">長泳</option></select>
 </div>
 <div id="count" class="meta"></div><div id="list"></div>
+<div class="pager"><button id="prev">← 上一頁</button><span id="page"></span><button id="next">下一頁 →</button></div>
 <script>
 const groups=__DATA__,$=id=>document.getElementById(id);
 const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 for(let m=1;m<=12;m++)$("month").add(new Option(m+" 月",m));
+const SIZE=50;let page=0;
 function draw(){
   const q=$("q").value.trim().replace(/台/g,"臺").toUpperCase(),m=+$("month").value,c=$("cat").value;
   const hit=groups.filter(g=>(!q||g.text.includes(q))&&(!m||g.months.includes(m))&&(!c||g.category===c));
-  $("count").textContent=`共 ${hit.length} 個賽事`+(hit.length>100?"，只顯示前 100 個，請輸入關鍵字縮小範圍":"");
+  const pages=Math.max(1,Math.ceil(hit.length/SIZE));
+  page=Math.min(Math.max(page,0),pages-1);
+  $("count").textContent=`共 ${hit.length} 個賽事`;
+  $("page").textContent=`第 ${page+1} / ${pages} 頁`;
+  $("prev").disabled=page===0;$("next").disabled=page===pages-1;
   $("list").replaceChildren();
-  for(const g of hit.slice(0,100)){
+  for(const g of hit.slice(page*SIZE,(page+1)*SIZE)){
     const d=el("div","","race"),a=el("a",g.name);
     a.href=/^https?:/.test(g.url)?g.url:"#";a.target="_blank";a.rel="noopener";
     d.append(a,el("div",g.guess),el("div",g.dates.join("、"),"meta"),el("div",g.place,"meta"));
     $("list").append(d);
   }
 }
-for(const id of ["q","month","cat"])$(id).addEventListener("input",draw);
+for(const id of ["q","month","cat"])$(id).addEventListener("input",()=>{page=0;draw()});
+for(const [id,step] of [["prev",-1],["next",1]])$(id).onclick=()=>{page+=step;draw();$("count").scrollIntoView()};
 draw();
 </script></body></html>
 """

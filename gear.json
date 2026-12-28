@@ -382,6 +382,26 @@
    "usd": 275
   },
   {
+   "kind": "trail",
+   "cat": "全能越野",
+   "brand": "Merrell",
+   "model": "Agility Peak 6",
+   "use": "技術路面、長一點的越野",
+   "note": "Vibram MegaGrip 大底",
+   "spec": "6 mm",
+   "usd": 160
+  },
+  {
+   "kind": "trail",
+   "cat": "越野競速",
+   "brand": "Merrell",
+   "model": "MTL Long Sky 2",
+   "use": "較快的越野訓練與比賽",
+   "note": "低落差、偏競速",
+   "spec": "4 mm",
+   "usd": null
+  },
+  {
    "kind": "watch",
    "cat": "入門",
    "brand": "Garmin",
