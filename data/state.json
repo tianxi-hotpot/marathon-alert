@@ -93,13 +93,13 @@
   },
   "https://www.khm.com.tw": {
    "seen": null,
-   "fails": 12
+   "fails": 13
   },
   "https://www.sportsnet.org.tw/": {
    "seen": [
     "報名查詢Registration Inquiry"
    ],
-   "fails": 0
+   "fails": 1
   },
   "https://aims-worldrunning.org/races/10436.html": {
    "seen": [],
@@ -149,7 +149,7 @@
    "seen": [
     "賽事報名/公告 – FUN3SPORT – 瘋三鐵"
    ],
-   "fails": 1
+   "fails": 0
   }
  },
  "discovery": {
@@ -1304,6 +1304,20 @@
   "the5krunner"
  ],
  "gear_news": [
+  {
+   "title": "Here's what makes the Saucony Guide 20 a top pick for walkers",
+   "url": "https://believeintherun.com/shoe-reviews/saucony-guide-20-review/",
+   "date": "2026-12-28",
+   "source": "Believe in the Run",
+   "kind": "road"
+  },
+  {
+   "title": "Mizuno Hyperwarp Pacer Review (2026)",
+   "url": "https://www.doctorsofrunning.com/mizuno-hyperwarp-pacer-review/",
+   "date": "2026-12-28",
+   "source": "Doctors of Running",
+   "kind": "road"
+  },
   {
    "title": "ASICS Trabuco Max 6 Review: 3 Comparisons",
    "url": "https://www.roadtrailrun.com/2026/12/asics-trabuco-max-6-review-3-comparisons.html",
