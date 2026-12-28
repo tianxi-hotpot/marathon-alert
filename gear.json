@@ -1,0 +1,515 @@
+{
+ "checked": "2026-12-28",
+ "items": [
+  {
+   "kind": "road",
+   "cat": "日常慢跑",
+   "brand": "ASICS",
+   "model": "Novablast 6",
+   "use": "輕鬆跑、一般訓練，想要彈性",
+   "note": "彈、用途廣，只買一雙可考慮",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "日常慢跑",
+   "brand": "Nike",
+   "model": "Pegasus 42",
+   "use": "日常里程、偶爾加速",
+   "note": "均衡耐穿，腳感偏紮實",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "日常慢跑",
+   "brand": "Brooks",
+   "model": "Ghost 18",
+   "use": "新手、穩定累積里程",
+   "note": "中規中矩、好適應",
+   "spec": "10 mm",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "日常慢跑",
+   "brand": "Saucony",
+   "model": "Ride 19",
+   "use": "輕鬆跑、穩態跑",
+   "note": "順、輕微回彈",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "日常慢跑",
+   "brand": "Mizuno",
+   "model": "Wave Rider 30",
+   "use": "日常訓練",
+   "note": "30 代大改款",
+   "spec": "—",
+   "usd": 150
+  },
+  {
+   "kind": "road",
+   "cat": "緩震長跑",
+   "brand": "ASICS",
+   "model": "Gel-Nimbus 29",
+   "use": "長距離慢跑、恢復跑",
+   "note": "厚緩震，2026/12 上市",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "緩震長跑",
+   "brand": "New Balance",
+   "model": "1080 v15",
+   "use": "長距離慢跑、恢復跑",
+   "note": "柔軟舒適",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "緩震長跑",
+   "brand": "HOKA",
+   "model": "Clifton 11",
+   "use": "恢復跑、輕鬆長跑、久站走路",
+   "note": "輕、滾動感",
+   "spec": "8 mm",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "緩震長跑",
+   "brand": "On",
+   "model": "Cloudmonster 3",
+   "use": "輕鬆跑、長跑",
+   "note": "厚底、搖籃式滾動",
+   "spec": "—",
+   "usd": 190
+  },
+  {
+   "kind": "road",
+   "cat": "穩定支撐",
+   "brand": "ASICS",
+   "model": "Gel-Kayano 33",
+   "use": "足內旋、需要支撐的長跑",
+   "note": "支撐性高",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "穩定支撐",
+   "brand": "Brooks",
+   "model": "Adrenaline GTS 26",
+   "use": "輕度內旋的日常訓練",
+   "note": "溫和支撐",
+   "spec": "—",
+   "usd": 155
+  },
+  {
+   "kind": "road",
+   "cat": "穩定支撐",
+   "brand": "New Balance",
+   "model": "860 v15",
+   "use": "內旋跑者的日常訓練",
+   "note": "厚緩震加內側支撐",
+   "spec": "—",
+   "usd": 150
+  },
+  {
+   "kind": "road",
+   "cat": "穩定支撐",
+   "brand": "Saucony",
+   "model": "Guide 20",
+   "use": "日常穩定訓練",
+   "note": "入門支撐款",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "速度訓練",
+   "brand": "adidas",
+   "model": "Adizero EVO SL 2",
+   "use": "節奏跑、輕快的日常跑",
+   "note": "輕，速度範圍廣",
+   "spec": "6 mm",
+   "usd": 150
+  },
+  {
+   "kind": "road",
+   "cat": "速度訓練",
+   "brand": "Saucony",
+   "model": "Endorphin Speed 6",
+   "use": "間歇、節奏跑",
+   "note": "尼龍板",
+   "spec": "8 mm",
+   "usd": 180
+  },
+  {
+   "kind": "road",
+   "cat": "速度訓練",
+   "brand": "ASICS",
+   "model": "Superblast 3",
+   "use": "長距離配速跑、一雙練到比賽",
+   "note": "無板、超厚中底",
+   "spec": "8 mm",
+   "usd": 210
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "Nike",
+   "model": "Alphafly 4",
+   "use": "全馬比賽",
+   "note": "緩震最多的 Nike 競速款",
+   "spec": "—",
+   "usd": 275
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "Nike",
+   "model": "Vaporfly 4",
+   "use": "10K 到半馬（全馬也可）",
+   "note": "比 Alphafly 輕巧",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "adidas",
+   "model": "Adizero Adios Pro 5",
+   "use": "半馬、全馬比賽",
+   "note": "2026/9 上市，改用中底碳框",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "ASICS",
+   "model": "Metaspeed Sky Tokyo",
+   "use": "半馬、全馬比賽",
+   "note": "適合大步幅型",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "ASICS",
+   "model": "Metaspeed Edge Tokyo",
+   "use": "半馬、全馬比賽",
+   "note": "適合高步頻型",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "Saucony",
+   "model": "Endorphin Elite 3",
+   "use": "半馬、全馬比賽",
+   "note": "品牌頂級競速款",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "HOKA",
+   "model": "Rocket X 3",
+   "use": "第一雙碳板、全馬",
+   "note": "相對穩定",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "Puma",
+   "model": "Deviate Nitro Elite 4",
+   "use": "比賽",
+   "note": "碳板競速款",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "New Balance",
+   "model": "SC Elite v6",
+   "use": "比賽",
+   "note": "碳板競速款",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "road",
+   "cat": "競賽碳板",
+   "brand": "Brooks",
+   "model": "Hyperion Elite 6",
+   "use": "比賽",
+   "note": "碳板競速款",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "trail",
+   "cat": "全能越野",
+   "brand": "HOKA",
+   "model": "Speedgoat 7",
+   "use": "多數郊山、長距離",
+   "note": "緩震與抓地兼顧，Vibram 大底",
+   "spec": "5 mm",
+   "usd": 165
+  },
+  {
+   "kind": "trail",
+   "cat": "全能越野",
+   "brand": "Saucony",
+   "model": "Peregrine 16",
+   "use": "泥土路、濕岩、較快的越野",
+   "note": "用途廣，Vibram 大底",
+   "spec": "—",
+   "usd": 150
+  },
+  {
+   "kind": "trail",
+   "cat": "全能越野",
+   "brand": "Brooks",
+   "model": "Cascadia 20",
+   "use": "越野新手、健行兼跑",
+   "note": "保護好、穩",
+   "spec": "—",
+   "usd": 160
+  },
+  {
+   "kind": "trail",
+   "cat": "全能越野",
+   "brand": "La Sportiva",
+   "model": "Prodigio 2",
+   "use": "各種山徑",
+   "note": "輕快又全面",
+   "spec": "6 mm",
+   "usd": 170
+  },
+  {
+   "kind": "trail",
+   "cat": "緩震長距離",
+   "brand": "ASICS",
+   "model": "Trabuco Max 6",
+   "use": "超馬、長時間山路",
+   "note": "厚緩震",
+   "spec": "6 mm",
+   "usd": 170
+  },
+  {
+   "kind": "trail",
+   "cat": "緩震長距離",
+   "brand": "Nike",
+   "model": "ACG Zegama",
+   "use": "長距離越野",
+   "note": "厚緩震",
+   "spec": "—",
+   "usd": 180
+  },
+  {
+   "kind": "trail",
+   "cat": "技術地形／泥地",
+   "brand": "Salomon",
+   "model": "Speedcross 6",
+   "use": "泥濘、鬆軟路面",
+   "note": "深鞋齒抓地，不適合長段柏油",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "trail",
+   "cat": "技術地形／泥地",
+   "brand": "Salomon",
+   "model": "Genesis 2",
+   "use": "技術性山路",
+   "note": "抓地與穩定",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "trail",
+   "cat": "技術地形／泥地",
+   "brand": "La Sportiva",
+   "model": "Prodigio Pro",
+   "use": "技術地形、比賽",
+   "note": "輕量高階款",
+   "spec": "6 mm",
+   "usd": 225
+  },
+  {
+   "kind": "trail",
+   "cat": "寬楦零落差",
+   "brand": "Altra",
+   "model": "Lone Peak 9",
+   "use": "腳寬、習慣零落差",
+   "note": "寬鞋頭；第一次穿零落差要慢慢適應",
+   "spec": "0 mm",
+   "usd": 145
+  },
+  {
+   "kind": "trail",
+   "cat": "路跑兼越野",
+   "brand": "Nike",
+   "model": "ACG Pegasus Trail",
+   "use": "河濱接郊山、混合路面",
+   "note": "柏油和泥土都能跑",
+   "spec": "—",
+   "usd": 155
+  },
+  {
+   "kind": "trail",
+   "cat": "越野競速",
+   "brand": "Brooks",
+   "model": "Cascadia Elite",
+   "use": "越野比賽",
+   "note": "高階競速款",
+   "spec": "—",
+   "usd": 275
+  },
+  {
+   "kind": "watch",
+   "cat": "入門",
+   "brand": "Garmin",
+   "model": "Forerunner 70",
+   "use": "剛開始跑步、要基本紀錄",
+   "note": "2026/5 上市",
+   "spec": "20 小時",
+   "usd": 250
+  },
+  {
+   "kind": "watch",
+   "cat": "入門",
+   "brand": "Garmin",
+   "model": "Forerunner 170",
+   "use": "日常跑步訓練",
+   "note": "2026/5 上市，另有音樂版",
+   "spec": "—",
+   "usd": 300
+  },
+  {
+   "kind": "watch",
+   "cat": "入門",
+   "brand": "Suunto",
+   "model": "Run 2",
+   "use": "跑步為主、重視定位",
+   "note": "雙頻 GPS，2026/9 上市",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "watch",
+   "cat": "高性價比三鐵",
+   "brand": "COROS",
+   "model": "Pace 4",
+   "use": "第一支三鐵錶、馬拉松訓練",
+   "note": "輕、續航長",
+   "spec": "約 31 小時（雙頻）",
+   "usd": 249
+  },
+  {
+   "kind": "watch",
+   "cat": "高性價比三鐵",
+   "brand": "COROS",
+   "model": "Pace 4 Pro",
+   "use": "要離線地圖的跑者、三鐵",
+   "note": "2026/9 上市",
+   "spec": "約 40 小時（雙頻）",
+   "usd": 449
+  },
+  {
+   "kind": "watch",
+   "cat": "高性價比三鐵",
+   "brand": "Suunto",
+   "model": "Race 3S",
+   "use": "三鐵、長距離",
+   "note": "2026/10 上市",
+   "spec": "—",
+   "usd": 599
+  },
+  {
+   "kind": "watch",
+   "cat": "進階三鐵",
+   "brand": "Garmin",
+   "model": "Forerunner 570",
+   "use": "半程到標鐵、進階訓練",
+   "note": "AMOLED、喇叭與麥克風",
+   "spec": "—",
+   "usd": 550
+  },
+  {
+   "kind": "watch",
+   "cat": "進階三鐵",
+   "brand": "Garmin",
+   "model": "Forerunner 970",
+   "use": "113／226 長距離三鐵",
+   "note": "訓練功能完整、有地圖",
+   "spec": "約 26 小時",
+   "usd": 750
+  },
+  {
+   "kind": "watch",
+   "cat": "戶外長續航",
+   "brand": "Garmin",
+   "model": "Fenix 9",
+   "use": "越野、登山、超長賽事",
+   "note": "2026/8 上市，另有 Pro 版",
+   "spec": "—",
+   "usd": 1000
+  },
+  {
+   "kind": "watch",
+   "cat": "戶外長續航",
+   "brand": "Garmin",
+   "model": "Enduro 4",
+   "use": "超馬、多日賽",
+   "note": "2026/10 上市",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "watch",
+   "cat": "戶外長續航",
+   "brand": "COROS",
+   "model": "Vertix 4",
+   "use": "登山、超長越野",
+   "note": "2026/11 上市，有手電筒與衛星地圖",
+   "spec": "—",
+   "usd": null
+  },
+  {
+   "kind": "watch",
+   "cat": "戶外長續航",
+   "brand": "Polar",
+   "model": "Vantage V3",
+   "use": "重視恢復追蹤的耐力訓練",
+   "note": "恢復分析",
+   "spec": "約 42 小時（雙頻）",
+   "usd": 700
+  },
+  {
+   "kind": "watch",
+   "cat": "智慧錶兼運動",
+   "brand": "Apple",
+   "model": "Watch Ultra 4",
+   "use": "iPhone 使用者、日常兼運動",
+   "note": "App 多；長賽事要留意電量",
+   "spec": "約 18 小時",
+   "usd": 799
+  }
+ ]
+}

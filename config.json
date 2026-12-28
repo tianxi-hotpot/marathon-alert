@@ -5,12 +5,6 @@
     "aims_only": false,
     "min_cutoff_hours": null
   },
-  "discovery": [
-    {
-      "name": "跑者廣場",
-      "url": "http://www.taipeimarathon.org.tw/contest.aspx"
-    }
-  ],
   "races": [
     {
       "id": "freeway",
@@ -288,6 +282,74 @@
       "reg_close": null,
       "lottery": null,
       "note": "尚未確認官網與下屆日期，找到後請換網址"
+    },
+    {
+      "id": "challenge",
+      "name": "Challenge Taiwan",
+      "urls": [
+        "https://www.challenge-taiwan.com/"
+      ],
+      "region": "東部",
+      "distances": [],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": ""
+    },
+    {
+      "id": "ironman-lava",
+      "name": "IRONMAN／LAVA 鐵人賽",
+      "urls": [
+        "https://www.taiwantriathlon.com/"
+      ],
+      "region": "其他",
+      "distances": [],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": ""
+    },
+    {
+      "id": "ctta",
+      "name": "中華民國鐵人三項協會",
+      "urls": [
+        "http://www.ctta.org.tw/"
+      ],
+      "region": "其他",
+      "distances": [],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": ""
+    },
+    {
+      "id": "force",
+      "name": "FORCE 鐵人賽（瘋三鐵）",
+      "urls": [
+        "https://fun3sport.com/match/"
+      ],
+      "region": "其他",
+      "distances": [],
+      "aims": true,
+      "cutoff_hours": null,
+      "race_days": [],
+      "reg_open": null,
+      "early_bird_end": null,
+      "reg_close": null,
+      "lottery": null,
+      "note": ""
     }
   ]
 }

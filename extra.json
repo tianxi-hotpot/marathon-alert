@@ -10,7 +10,9 @@
       "接力"
     ],
     "signup": "至 2027/1/8 或額滿",
-    "source": "人工整理"
+    "source": "人工整理",
+    "reg_close": "2027-01-08",
+    "category": "tri"
   },
   {
     "date": "2027-03-12",
@@ -22,7 +24,9 @@
       "51.5"
     ],
     "signup": "第三方資料：截止 2027/1/10",
-    "source": "人工整理"
+    "source": "人工整理",
+    "reg_close": "2027-01-10",
+    "category": "tri"
   },
   {
     "date": "2027-03-27",
@@ -35,7 +39,8 @@
       "51.5"
     ],
     "signup": "第三方資料：已截止",
-    "source": "人工整理"
+    "source": "人工整理",
+    "category": "tri"
   },
   {
     "date": "2027-04-11",
@@ -46,7 +51,8 @@
       "226"
     ],
     "signup": "請點連結確認",
-    "source": "人工整理"
+    "source": "人工整理",
+    "category": "tri"
   },
   {
     "date": "2027-04-24",
@@ -60,7 +66,8 @@
       "25.75"
     ],
     "signup": "請點連結確認",
-    "source": "人工整理"
+    "source": "人工整理",
+    "category": "tri"
   },
   {
     "date": "2027-05-09",
@@ -72,7 +79,8 @@
       "51.5"
     ],
     "signup": "日期待官方確認",
-    "source": "人工整理"
+    "source": "人工整理",
+    "category": "tri"
   },
   {
     "date": "2027-05-16",
@@ -85,7 +93,8 @@
       "25.75"
     ],
     "signup": "請點連結確認",
-    "source": "人工整理"
+    "source": "人工整理",
+    "category": "tri"
   },
   {
     "date": "2027-09-26",
@@ -94,6 +103,163 @@
     "place": "新北市二重疏洪道",
     "distances": [],
     "signup": "請點連結確認",
-    "source": "人工整理"
+    "source": "人工整理",
+    "category": "tri"
+  },
+  {
+    "date": "2027-04-11",
+    "name": "2027 高雄正德盃西子灣長泳暨鐵人二項",
+    "url": "https://bao-ming.com/eb/content/7224",
+    "place": "高雄市西子灣",
+    "distances": [],
+    "signup": "至 2027/1/6 或額滿",
+    "source": "人工整理",
+    "category": "swim"
+  },
+  {
+    "date": "",
+    "name": "日月潭萬人泳渡",
+    "url": "https://dannypingu.com/2026/11/27/sun-moon-lake-events-calendar/",
+    "place": "南投縣日月潭",
+    "distances": [],
+    "signup": "往年 9 月舉行（2026 年為 9/20）",
+    "source": "人工整理",
+    "category": "swim"
+  },
+  {
+    "date": "",
+    "name": "金門海上長泳",
+    "url": "https://news.ltn.com.tw/news/Kinmen/breakingnews/5425127",
+    "place": "金門縣",
+    "distances": [],
+    "signup": "往年 7 月舉行",
+    "source": "人工整理",
+    "category": "swim"
+  },
+  {
+    "date": "",
+    "name": "泳渡澎湖灣",
+    "url": "https://www.taiwandiscovery.com.tw/%E6%B3%B3%E6%B8%A1%E5%8F%B0%E7%81%A3%E7%B3%BB%E5%88%97/",
+    "place": "澎湖縣",
+    "distances": [],
+    "signup": "往年 6 月舉行",
+    "source": "人工整理",
+    "category": "swim"
+  },
+  {
+    "date": "",
+    "name": "基隆外木山海上長泳",
+    "url": "https://www.taiwandiscovery.com.tw/%E6%B3%B3%E6%B8%A1%E5%8F%B0%E7%81%A3%E7%B3%BB%E5%88%97/",
+    "place": "基隆市外木山",
+    "distances": [],
+    "signup": "往年 6 月舉行",
+    "source": "人工整理",
+    "category": "swim"
+  },
+  {
+    "date": "",
+    "name": "綠島海上長泳",
+    "url": "https://www.taiwandiscovery.com.tw/%E6%B3%B3%E6%B8%A1%E5%8F%B0%E7%81%A3%E7%B3%BB%E5%88%97/",
+    "place": "臺東縣綠島",
+    "distances": [],
+    "signup": "往年 5 月舉行",
+    "source": "人工整理",
+    "category": "swim"
+  },
+  {
+    "date": "2027-03-07",
+    "name": "東京馬拉松",
+    "url": "https://www.marathon.tokyo/",
+    "place": "日本 東京",
+    "distances": [
+      "42.195K"
+    ],
+    "signup": "抽籤已截止（2026/8/28）",
+    "source": "人工整理",
+    "category": "major"
+  },
+  {
+    "date": "2027-04-19",
+    "name": "波士頓馬拉松",
+    "url": "https://www.baa.org/",
+    "place": "美國 波士頓",
+    "distances": [
+      "42.195K"
+    ],
+    "signup": "已截止（達標成績制，2026/9/18）",
+    "source": "人工整理",
+    "category": "major"
+  },
+  {
+    "date": "2027-04-24",
+    "name": "倫敦馬拉松（4/24–25）",
+    "url": "https://www.londonmarathonevents.co.uk/",
+    "place": "英國 倫敦",
+    "distances": [
+      "42.195K"
+    ],
+    "signup": "抽籤已截止；仍可走公益名額",
+    "source": "人工整理",
+    "category": "major"
+  },
+  {
+    "date": "2027-05-23",
+    "name": "開普敦馬拉松（2027 新加入）",
+    "url": "https://www.capetownmarathon.com/",
+    "place": "南非 開普敦",
+    "distances": [
+      "42.195K"
+    ],
+    "signup": "抽籤已截止（2026/6/24）；公益／旅行社名額另查",
+    "source": "人工整理",
+    "category": "major"
+  },
+  {
+    "date": "2027-08-29",
+    "name": "雪梨馬拉松",
+    "url": "https://www.tcssydneymarathon.com/",
+    "place": "澳洲 雪梨",
+    "distances": [
+      "42.195K"
+    ],
+    "signup": "抽籤已截止（2026/10/19）；公益／旅行團名額另查",
+    "source": "人工整理",
+    "category": "major"
+  },
+  {
+    "date": "2027-09-26",
+    "name": "柏林馬拉松",
+    "url": "https://www.bmw-berlin-marathon.com/",
+    "place": "德國 柏林",
+    "distances": [
+      "42.195K"
+    ],
+    "signup": "抽籤已截止（2026/11/12）",
+    "source": "人工整理",
+    "category": "major"
+  },
+  {
+    "date": "2027-10-10",
+    "name": "芝加哥馬拉松",
+    "url": "https://www.chicagomarathon.com/",
+    "place": "美國 芝加哥",
+    "distances": [
+      "42.195K"
+    ],
+    "signup": "抽籤已截止",
+    "source": "人工整理",
+    "category": "major"
+  },
+  {
+    "date": "2027-11-07",
+    "name": "紐約馬拉松",
+    "url": "https://www.nyrr.org/tcsnycmarathon",
+    "place": "美國 紐約",
+    "distances": [
+      "42.195K"
+    ],
+    "signup": "抽籤尚未開始，預計 2027 年 2 月（第三方資料，以官網為準）",
+    "source": "人工整理",
+    "category": "major"
   }
 ]

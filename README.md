@@ -42,3 +42,23 @@ repository 必須是公開的 Google 才讀得到（內容只有公開賽事資�
 - 認證標示是初步整理，未逐場核對。
 - 關門時間、爬升、往年氣溫、交通等賽道資訊尚未加入。
 - GitHub 排程可能延遲；公開 repository 超過 60 天沒有活動時排程會被停用。
+
+## 賽事總表網頁（排程會同時更新網頁與傳訊息）
+
+`python -m marathon.listing` 會從跑者廣場與 RaceLink 彙整賽事，產生 `docs/index.html`。
+要線上看：Settings → Pages → Deploy from a branch → `main`、`/docs`（免費帳號需公開 repository）。
+路跑與越野跑：跑者廣場、RaceLink 上有新賽事，或日期、地點、報名文字改變就通知（第一次只建立紀錄）。
+鐵人賽：任何來源出現新賽事會通知；`extra.json` 裡有 `reg_close` 的會在截止前 3、1、0 天提醒。
+訊息不含已過期、已截止或額滿的公告；第一次只寄寫明未來日期的。
+海外賽事用城市關鍵字排除，跨來源的重複用名稱比對，兩者都可能有漏網。
+- 網頁分成路跑、鐵人三項、自行車、長泳分頁。自行車來自 ensage 的 2027 行事曆（2028 年要換網址）；長泳是 `extra.json` 人工整理。
+- 鐵人三項自動來源很不完整，另外列在 `extra.json`（人工整理，日期與連結可自行修改，不會自動更新）。
+
+## 世界大滿貫與日本全馬分頁
+- 大滿貫：人工整理在 extra.json（category: major），日期或抽籤有變動要手動改。
+- 日本全馬：每天讀 https://marathon.sports-shirabe.com/dist-full/ ，只收日期已公布的全馬，不保證完整。
+- 這兩個分頁只顯示在網頁，不發 Telegram 通知。
+
+## 跑鞋與手錶（docs/gear.html）
+- 型號清單在 gear.json，新一代推出後手動修改。
+- 新品消息：每天讀 marathon/gear.py 裡的 FEEDS（英文評測網站），有新文章才發 Telegram。
