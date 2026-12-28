@@ -93,13 +93,13 @@
   },
   "https://www.khm.com.tw": {
    "seen": null,
-   "fails": 7
+   "fails": 8
   },
   "https://www.sportsnet.org.tw/": {
    "seen": [
     "報名查詢Registration Inquiry"
    ],
-   "fails": 1
+   "fails": 2
   },
   "https://aims-worldrunning.org/races/10436.html": {
    "seen": [],
