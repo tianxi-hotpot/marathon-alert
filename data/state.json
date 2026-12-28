@@ -93,7 +93,7 @@
   },
   "https://www.khm.com.tw": {
    "seen": null,
-   "fails": 11
+   "fails": 12
   },
   "https://www.sportsnet.org.tw/": {
    "seen": [
@@ -149,7 +149,7 @@
    "seen": [
     "賽事報名/公告 – FUN3SPORT – 瘋三鐵"
    ],
-   "fails": 0
+   "fails": 1
   }
  },
  "discovery": {
