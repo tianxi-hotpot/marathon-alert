@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = {
     "跑者廣場": "http://www.taipeimarathon.org.tw/contest.aspx",
     "RaceLink": "https://racelink.info/races",
+    "ensage 自行車行事曆": "https://www.ensage.tours/zh-TW/blogs/cycling-event-calendar-2027",
 }
 COUNTIES = "臺北 新北 基隆 桃園 新竹 苗栗 臺中 彰化 南投 雲林 嘉義 臺南 高雄 屏東 宜蘭 花蓮 臺東 澎湖 金門 連江".split()
 REGIONS = {"北部": "臺北 新北 基隆 桃園 新竹 宜蘭", "中部": "苗栗 臺中 彰化 南投 雲林",
@@ -122,6 +123,43 @@ def parse_racelink(html, today):
                        "signup": r[6]["text"], "source": "RaceLink"}
 
 
+def parse_cycling(html, today):
+    """表格欄位：日期、主辦、名稱。該頁是 2027 年行事曆。"""
+    base = SOURCES["ensage 自行車行事曆"]
+    for r in rows(html):
+        if len(r) < 3:
+            continue
+        m = re.match(r"(\d{1,2})/(\d{1,2})", r[0]["text"])
+        name = r[2]["text"]
+        if not m or r[1]["text"].lower() == "ensage" or re.search(r"滑雪|健行|鐵人三項（|鐵人三項\(", name):
+            continue
+        try:
+            day = date(2027, int(m[1]), int(m[2]))
+        except ValueError:
+            continue
+        if day >= today:
+            yield {"date": day.isoformat(), "name": name, "url": safe_url(r[2]["href"], base),
+                   "place": "", "distances": [], "signup": "請點連結確認",
+                   "source": "ensage 自行車行事曆", "category": "bike"}
+
+
+def category(item):
+    if item.get("category"):
+        return item["category"]
+    name = item["name"]
+    if TRI.search(name):
+        return "tri"
+    if re.search(r"長泳|泳渡|游泳", name):
+        return "swim"
+    if re.search(r"自行車|單車|公路車", name) or (
+            re.search(r"雙塔|三塔|四塔|北高|四極|一騎|騎福|KOM|BIKE", name, re.I)
+            and not re.search(r"馬拉松|超馬|路跑", name)):
+        return "bike"
+    if re.search(r"越野|山徑|天空跑|trail", name, re.I):
+        return "trail"
+    return "run"
+
+
 def key(name):
     name = re.sub(r"20\d\d|第.{1,3}屆|\d{3}年|[\W_]", "", name.replace("台", "臺"))
     return name.replace("馬拉松", "")
@@ -141,6 +179,45 @@ def same(a, b):
 OVERSEAS = re.compile(r"大阪|愛媛|靜岡|東京|京都|名古屋|沖繩|北海道|神戶|首爾|曼谷")
 
 
+JAPAN_URL = "https://marathon.sports-shirabe.com/dist-full/"
+
+
+def parse_japan(html, today):
+    """日本全馬清單；日期尚未公布（只寫上旬等）的不收。"""
+    seen = set()
+    for r in rows(html):
+        if len(r) != 6:
+            continue
+        name, day, place, dist, deadline, link = (c["text"] for c in r)
+        m = re.match(r"(\d{4})年(\d{1,2})月(\d{1,2})日", day)
+        if not m:
+            continue
+        when = date(int(m[1]), int(m[2]), int(m[3]))
+        if when < today or (name, when) in seen:
+            continue
+        seen.add((name, when))
+        d = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", deadline)
+        closes = date(int(d[1]), int(d[2]), int(d[3])) if d else None
+        if "受付終了" in deadline or (closes and closes < today):
+            signup = f"已截止（{closes}）" if closes else "已截止"
+        elif closes:
+            signup = f"{'報名中，' if '受付中' in deadline else ''}截止 {closes}"
+        elif "発表前" in deadline:
+            signup = "簡章未公布"
+        else:
+            signup = "請看官網"
+        url = r[5]["href"] or r[0]["href"] or JAPAN_URL
+        yield {"date": when.isoformat(), "name": name, "url": urljoin(JAPAN_URL, url), "place": place,
+               "distances": [x for x in dist.split("・") if x], "signup": signup,
+               "source": "マラソン大会のしらべ帳", "category": "japan"}
+
+
+def abroad(items):
+    """國外賽事不走台灣的合併與過濾。"""
+    return [{**o, "county": "", "region": "", "tri": False, "full": False, "half": False, "ultra": False}
+            for o in items]
+
+
 def merge(lists):
     out = []
     for items in lists:
@@ -157,9 +234,10 @@ def merge(lists):
     for o in out:
         o["county"] = county(o["place"]) or county(o["name"])
         o["region"] = next((r for r, cs in REGIONS.items() if o["county"] and o["county"] in cs.split()), "其他")
-        o["tri"] = bool(TRI.search(o["name"]))
+        o["category"] = category(o)
+        o["tri"] = o["category"] == "tri"
         nums = []
-        for d in [] if o["tri"] else o["distances"]:
+        for d in o["distances"] if o["category"] in ("run", "trail") else []:
             if "全馬" in d:
                 nums.append(42.195)
             elif "半馬" in d:
@@ -173,13 +251,13 @@ def merge(lists):
         o["full"] = any(42 <= n < 43 for n in nums)
         o["half"] = any(20 <= n <= 23 for n in nums)
         o["ultra"] = any(n >= 43 for n in nums)
-    return sorted(out, key=lambda o: (o["date"], o["name"]))
+    return sorted(out, key=lambda o: (o["date"] or "9999", o["name"]))
 
 
 PAGE = """<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台灣路跑與鐵人賽事</title>
+<title>台灣運動賽事</title>
 <style>
 :root{color-scheme:light dark}
 body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:16px;line-height:1.5}
@@ -188,20 +266,24 @@ h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.1rem;border-bottom:2px solid #8
 input,select{font:inherit;padding:6px 8px;border:1px solid #8888;border-radius:6px}
 input[type=search]{flex:1;min-width:180px}
 .race{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #8883}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tabs button{font:inherit;padding:6px 14px;border:1px solid #8888;border-radius:20px;background:transparent;color:inherit;cursor:pointer}.tabs button.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .day{font-weight:700}.meta,small{opacity:.75;font-size:.88rem}
 </style></head><body>
-<h1>台灣路跑與鐵人賽事</h1>
+<p><a href="gear.html">👟⌚ 跑鞋與手錶比較 →</a></p>
+<h1>台灣運動賽事</h1>
 <small>__NOTE__</small>
 <h2>口袋名單：官網公告</h2>
 <small>直接讀官網文字，可能含舊公告；「新」表示 7 天內才出現。讀不到或沒公告時請點進去看。</small>
 <div id="sites"></div>
 <h2>全部賽事</h2>
+<div class="tabs" id="tabs"></div>
 <small>報名狀態來自彙整網站，常有延遲。即使沒顯示「報名中」，也請點進報名頁確認。</small>
 <div class="bar">
 <input type="search" id="q" placeholder="搜尋名稱或地點">
 <select id="region"><option value="">全部地區</option></select>
-<select id="dist"><option value="">全部距離</option><option value="full">全馬</option><option value="half">半馬</option><option value="ultra">超馬</option><option value="tri">鐵人三項</option></select>
+<select id="dist"><option value="">全部距離</option><option value="full">全馬</option><option value="half">半馬</option><option value="ultra">超馬</option></select>
 <select id="month"><option value="">全部月份</option></select>
+<label><input type="checkbox" id="open"> 隱藏已截止</label>
 </div>
 <div id="count"></div><div id="list"></div>
 <script>
@@ -217,26 +299,32 @@ for(const s of __SITES__){
   d.append(a);$("sites").append(d);
 }
 for(const r of ["北部","中部","南部","東部","離島","其他"]) $("region").add(new Option(r,r));
-for(const m of [...new Set(races.map(r=>r.date.slice(0,7)))]) $("month").add(new Option(m,m));
+for(const m of [...new Set(races.filter(r=>r.date).map(r=>r.date.slice(0,7)))].sort()) $("month").add(new Option(m,m));
+let tab="run";
+for(const [id,label] of [["run","路跑"],["trail","越野跑"],["tri","鐵人三項"],["bike","自行車"],["swim","長泳"],["major","世界大滿貫"],["japan","日本全馬"]]){
+  const b=el("button",`${label}（${races.filter(r=>r.category===id).length}）`,id===tab?"on":"");
+  b.onclick=()=>{tab=id;for(const x of $("tabs").children)x.className=x===b?"on":"";$("dist").value="";$("dist").hidden=id!=="run"&&id!=="trail";$("region").value="";$("region").hidden=id==="major"||id==="japan";draw()};
+  $("tabs").append(b);
+}
 function draw(){
   const q=$("q").value.trim().replace(/台/g,"臺"),g=$("region").value,d=$("dist").value,m=$("month").value;
-  const hit=races.filter(r=>(!q||(r.name+r.place).replace(/台/g,"臺").includes(q))&&(!g||r.region===g)&&(!d||r[d])&&(!m||r.date.startsWith(m)));
+  const hit=races.filter(r=>r.category===tab&&(!q||(r.name+r.place).replace(/台/g,"臺").includes(q))&&(!g||r.region===g)&&(!d||r[d])&&(!m||r.date.startsWith(m))&&(!$("open").checked||!/已截止|已額滿|已結束/.test(r.signup||"")));
   $("count").textContent=`共 ${hit.length} 場`;
   $("list").replaceChildren();
   let last="";
   for(const r of hit){
-    const mon=r.date.slice(0,7);
+    const mon=r.date?r.date.slice(0,7):"日期待公告";
     if(mon!==last){$("list").append(el("h2",mon));last=mon}
     const row=el("div","","race"),body=el("div"),a=el("a",r.name);
     a.href=r.url;a.target="_blank";a.rel="noopener";
-    const wd="日一二三四五六"[new Date(r.date+"T00:00:00Z").getUTCDay()];
-    row.append(el("div",`${r.date.slice(5).replace("-","/")}（${wd}）`,"day"),body);
+    const when=r.date?`${r.date.slice(5).replace("-","/")}（${"日一二三四五六"[new Date(r.date+"T00:00:00Z").getUTCDay()]}）`:"待公告";
+    row.append(el("div",when,"day"),body);
     body.append(a,el("div",[r.place,r.distances.join(" / ")].filter(Boolean).join("｜"),"meta"),
       el("div",`報名（${r.source}）：${r.signup||"未註明"}${r.other?"｜"+r.other:""}`,"meta"));
     $("list").append(row);
   }
 }
-for(const id of ["q","region","dist","month"]) $(id).addEventListener("input",draw);
+for(const id of ["q","region","dist","month","open"]) $(id).addEventListener("input",draw);
 draw();
 </script></body></html>
 """
@@ -274,7 +362,8 @@ def render(races, note, sites=()):
 def main():
     today = datetime.now(ZoneInfo("Asia/Taipei")).date()
     lists, status = [], []
-    for name, parser in (("跑者廣場", parse_runner), ("RaceLink", parse_racelink)):
+    for name, parser in (("跑者廣場", parse_runner), ("RaceLink", parse_racelink),
+                         ("ensage 自行車行事曆", parse_cycling)):
         try:
             found = list(parser(web.fetch(SOURCES[name]), today))
             if not found:
@@ -288,8 +377,21 @@ def main():
     if not lists:
         raise SystemExit("所有來源都讀不到，保留舊網頁")
     manual = json.loads((ROOT / "extra.json").read_text(encoding="utf-8"))
-    races = merge([[x for x in manual if x["date"] >= today.isoformat()], *lists])
-    note = (f"更新於 {today}｜{'、'.join(status)}，合併後 {len(races)} 場｜"
+    manual = [x for x in manual if not x["date"] or x["date"] >= today.isoformat()]
+    foreign = ("major", "japan")
+    races = merge([[x for x in manual if x.get("category") not in foreign], *lists])
+    extra = [x for x in manual if x.get("category") in foreign]
+    try:
+        found = list(parse_japan(web.fetch(JAPAN_URL), today))
+        if not found:
+            raise RuntimeError("解析不到賽事")
+        extra += found
+        status.append(f"日本全馬 {len(found)} 場")
+    except Exception as e:
+        status.append("日本全馬讀取失敗")
+        print("日本全馬失敗", e)
+    races = sorted(races + abroad(extra), key=lambda o: (o["date"] or "9999", o["name"]))
+    note = (f"更新於 {today}｜{'、'.join(status)}，共 {len(races)} 場｜"
             "不保證完整，日期與報名狀態請以主辦單位公告為準")
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     path = ROOT / "data" / "official.json"

@@ -5,15 +5,14 @@ import re
 import sys
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import calendar_file, dates, web
+from . import calendar_file, dates, web, gear
 
 ROOT = Path(__file__).resolve().parent.parent
 KEYWORDS = re.compile(r"報名|早鳥|抽籤|登記|額滿|簡章|截止")
-RACE_NAME = re.compile(r"馬拉松|半馬|超馬")
 REMIND_DAYS = {"reg_open": (1, 0), "early_bird_end": (3, 1, 0), "reg_close": (3, 1, 0), "lottery": (0,)}
 
 
@@ -68,28 +67,83 @@ def check_race(race, state, today, fetch):
     return messages
 
 
-def check_discovery(source, state, today, fetch):
-    url = source["url"]
-    s = state["discovery"].setdefault(url, {"seen": None, "fails": 0})
-    try:
-        from .listing import parse_runner
-        names = list(dict.fromkeys(
-            x["name"] for x in parse_runner(fetch(url), today)
-            if RACE_NAME.search(x["name"]) and not dates.ENDED.search(x["signup"])))
-        if not names:
-            raise RuntimeError("找不到任何賽事名稱（網站可能改版）")
-    except Exception as e:
-        s["fails"] += 1
-        if s["fails"] == 2 or s["fails"] % 7 == 0:
-            return [f"⚠️ {source['name']} 已連續 {s['fails']} 天讀不到：{e}"]
-        return []
-    s["fails"] = 0
-    first = s["seen"] is None
-    new = [n for n in names if n not in (s["seen"] or [])]
-    s["seen"] = ((s["seen"] or []) + new)[-2000:]
-    if first or not new:  # 第一次只建立基準
-        return []
-    return [f"🆕 {source['name']} 出現新賽事\n" + "\n".join("・" + n for n in new[:20]) + f"\n{url}"]
+def check_triathlon(state, today, fetch, manual):
+    """彙整所有來源的鐵人賽：出現新的就通知，已知截止日會提前提醒。"""
+    from . import listing
+    lists, messages = [[x for x in manual if x["date"] >= today.isoformat()]], []
+    for name, parser in (("跑者廣場", listing.parse_runner), ("RaceLink", listing.parse_racelink)):
+        try:
+            lists.append(list(parser(fetch(listing.SOURCES[name]), today)))
+        except Exception as e:
+            print(f"鐵人賽來源 {name} 讀取失敗：{e}")
+    seen = state.setdefault("triathlon", [])
+    new = []
+    for race in listing.merge(lists):
+        if not race["tri"] or any(listing.same(race, s) for s in seen):
+            continue
+        seen.append({"date": race["date"], "name": race["name"]})
+        if not dates.ENDED.search(race["signup"]):
+            new.append(f"・{race['date']} {race['name']}\n　報名：{race['signup'] or '未註明'}\n　{race['url']}")
+    for i in range(0, len(new), 8):
+        messages.append("🏊 鐵人賽（報名狀態請點連結確認）\n" + "\n".join(new[i:i + 8]))
+    for race in manual:
+        if race.get("reg_close"):
+            left = (date.fromisoformat(race["reg_close"]) - today).days
+            if left in REMIND_DAYS["reg_close"]:
+                when = "今天" if left == 0 else f"{left} 天後"
+                messages.append(f"⏰ {race['name']}：{when}報名截止（{race['reg_close']}，可能提前額滿）\n{race['url']}")
+    return messages
+
+
+FIELDS = {"date": "日期", "place": "地點", "signup": "報名"}
+
+
+def check_changes(state, today, fetch):
+    """路跑與越野跑逐場比對：新賽事、日期、地點、報名時間有變就通知。"""
+    from . import listing
+    old = state.get("races")
+    first, old = old is None, old or {}
+    messages, news, changes, main_list = [], [], [], []
+    for source, parser in (("跑者廣場", listing.parse_runner), ("RaceLink", listing.parse_racelink)):
+        try:
+            items = list(parser(fetch(listing.SOURCES[source]), today))
+            if not items:
+                raise RuntimeError("解析不到賽事（網站可能改版）")
+        except Exception as e:
+            messages.append(f"⚠️ {source} 今天讀不到，無法比對變動：{e}")
+            continue
+        names = [x["name"] for x in items]
+        for x in items:
+            if listing.category(x) not in ("run", "trail") or listing.OVERSEAS.search(x["name"]):
+                continue
+            # 同名多場（例如兩天賽事）才把日期放進識別碼
+            key = f"{source}|{x['name']}" + (f"|{x['date']}" if names.count(x["name"]) > 1 else "")
+            now = {"date": x["date"], "place": x["place"],
+                   "signup": re.sub(r"[（(].*?[）)]", "", x["signup"]).strip()}
+            before, old[key] = old.get(key), now
+            # RaceLink 只用來補跑者廣場沒有的賽事，以及回報「開始報名」
+            twin = source == "RaceLink" and any(listing.same(x, y) for y in main_list)
+            ended = dates.ENDED.search(now["signup"])
+            if before is None:
+                if not twin and not ended:
+                    news.append(f"🆕 {x['name']}\n　{x['date']}｜{x['place']}\n　報名：{now['signup'] or '未註明'}\n　{x['url']}")
+                continue
+            diff = [k for k in FIELDS if before[k] != now[k]]
+            if twin:
+                diff = [k for k in diff if k == "signup" and now[k] == "報名中"]
+            if ended and diff == ["signup"]:  # 只是變成截止就不打擾
+                diff = []
+            if diff:
+                lines = "\n".join(f"　{FIELDS[k]}：{before[k] or '未註明'} → {now[k] or '未註明'}" for k in diff)
+                changes.append(f"✏️ {x['name']}（{source}）\n{lines}\n　{x['url']}")
+        if source == "跑者廣場":
+            main_list = items
+    cutoff = (today - timedelta(days=1)).isoformat()
+    state["races"] = {k: v for k, v in old.items() if v["date"] >= cutoff}
+    if first:
+        return messages + [f"✅ 路跑變動追蹤啟用，目前記錄 {len(state['races'])} 筆。之後有新增或異動才通知。"]
+    found = changes + news
+    return messages + ["\n".join(found[i:i + 8]) for i in range(0, len(found), 8)]
 
 
 def reminders(races, state, today):
@@ -111,17 +165,18 @@ def reminders(races, state, today):
     return out
 
 
-def run(config, state, today, fetch=web.fetch):
-    for k in ("pages", "discovery", "detected"):
+def run(config, state, today, fetch=web.fetch, manual=None):
+    for k in ("pages", "detected"):
         state.setdefault(k, {})
     state.setdefault("conflicts", [])
     races = [r for r in config["races"] if wanted(r, config["filters"])]
     messages = []
     for r in races:
         messages += check_race(r, state, today, fetch)
-    for src in config.get("discovery", []):
-        messages += check_discovery(src, state, today, fetch)
     messages += reminders(races, state, today)
+    if manual is not None:
+        messages += check_triathlon(state, today, fetch, manual)
+        messages += check_changes(state, today, fetch)
     still_open = [r for r in races if not re.search("已截止|已額滿|抽籤已公布", r.get("note", ""))
                   and not (r.get("reg_close") and r["reg_close"] < today.isoformat())]
     for c in calendar_file.conflicts(still_open, today):
@@ -155,7 +210,16 @@ def main():
     path = ROOT / "data" / "state.json"
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     today = datetime.now(ZoneInfo("Asia/Taipei")).date()
-    messages, ics = run(config, state, today)
+    cache = {}
+
+    def fetch(url):
+        if url not in cache:
+            cache[url] = web.fetch(url)
+        return cache[url]
+
+    manual = json.loads((ROOT / "extra.json").read_text(encoding="utf-8"))
+    messages, ics = run(config, state, today, fetch, manual=manual)
+    messages += gear.news(state, fetch)
     for m in messages:
         print(m, end="\n\n") if dry else send(m)
     print(f"{today} 完成，{len(messages)} 則通知")
@@ -164,6 +228,7 @@ def main():
         path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
         (ROOT / "docs").mkdir(exist_ok=True)
         (ROOT / "docs" / "calendar.ics").write_bytes(ics.encode("utf-8"))
+        gear.build(state)
 
 
 if __name__ == "__main__":
