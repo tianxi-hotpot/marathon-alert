@@ -118,7 +118,7 @@ button{cursor:pointer}button:disabled{opacity:.35}button.on{background:var(--c);
 </style></head><body>
 <header class="hero"><a href="index.html">← 賽事</a>
 <h1>👟 跑鞋與手錶比較</h1>
-<small>型號整理於 __CHECKED__，新一代推出後需手動更新。落差、續航與價格只填有查到的；價格是美國參考價（美元），台灣售價不同。日圓是查到的日本定價（含稅），沒查到的不填，店家折扣價可能更低。</small></header>
+<small>型號整理於 __CHECKED__，新一代推出後需手動更新。落差、續航與價格只填有查到的；價格是美國參考價（美元），台灣售價不同。舊款的美元價是上市定價，現在通常買得到更低。日圓是查到的日本定價（含稅），沒查到的不填，店家折扣價可能更低。</small></header>
 <details class="guide"><summary>💡 什麼情境選哪一類</summary>
 <div class="wrap"><table>
 <tr><th>情境</th><th>建議類型</th></tr>
@@ -135,7 +135,7 @@ button{cursor:pointer}button:disabled{opacity:.35}button.on{background:var(--c);
 <small>勾 2–3 個就會並排比較。</small>
 <div class="wrap" id="compare"></div>
 <div class="bar" id="kinds"></div>
-<div class="bar"><select id="cat"></select><select id="brand"></select></div>
+<div class="bar"><select id="cat"></select><select id="brand"></select><select id="gen"><option value="">現行＋舊款</option><option value="now">只看現行款</option><option value="old">只看舊款</option></select></div>
 <div id="list"></div>
 <h2>最新評測／消息</h2>
 <div id="news"></div>
@@ -150,7 +150,7 @@ function compare(){
   const box=$("compare");box.replaceChildren();
   if(picked.length<2)return;
   const t=el("table");
-  for(const [label,f] of [["型號",name],["類型",s=>s.cat],["適合時機",s=>s.use],["特色",s=>s.note],[specName(),s=>s.spec],["美國參考價",usd],["日本定價（含稅）",jpy]]){
+  for(const [label,f] of [["型號",name],["類型",s=>s.cat],["世代",s=>s.prev||"現行款"],["適合時機",s=>s.use],["特色",s=>s.note],[specName(),s=>s.spec],["美國參考價",usd],["日本定價（含稅）",jpy]]){
     const tr=el("tr");tr.append(el("th",label));
     for(const s of picked)tr.append(el("td",f(s)));
     t.append(tr);
@@ -158,6 +158,7 @@ function compare(){
   box.append(t);
 }
 function options(){
+  $("gen").hidden=kind==="watch";
   const mine=items.filter(s=>s.kind===kind);
   for(const [id,all,key] of [["cat","全部類型","cat"],["brand","全部品牌","brand"]]){
     $(id).replaceChildren(new Option(all,""),...[...new Set(mine.map(s=>s[key]))].map(v=>new Option(v,v)));
@@ -165,7 +166,7 @@ function options(){
 }
 function draw(){
   $("list").replaceChildren();
-  for(const s of items.filter(s=>s.kind===kind&&(!$("cat").value||s.cat===$("cat").value)&&(!$("brand").value||s.brand===$("brand").value))){
+  for(const s of items.filter(s=>s.kind===kind&&(!$("cat").value||s.cat===$("cat").value)&&(!$("brand").value||s.brand===$("brand").value)&&(s.kind==="watch"||!$("gen").value||($("gen").value==="old")===!!s.prev))){
     const row=el("div","","shoe"),box=el("input"),body=el("div","","info"),a=el("a","💰 查台灣價格");
     const pic=el("a","","pic");pic.href=photos(s);pic.target="_blank";pic.rel="noopener";pic.title="看照片 "+name(s);
     const holder=()=>[el("span",{road:"👟",trail:"🥾",watch:"⌚"}[s.kind],"icon"),el("span","看照片")];
@@ -202,7 +203,7 @@ for(const n of news.filter(n=>n.kind===kind).slice(0,20)){
 }
 if(!$("news").children.length)$("news").textContent="目前沒有新消息。";
 }
-$("cat").onchange=$("brand").onchange=draw;
+$("cat").onchange=$("brand").onchange=$("gen").onchange=draw;
 options();draw();drawNews();
 </script></body></html>
 """
