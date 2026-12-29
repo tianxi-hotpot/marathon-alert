@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>跑鞋與手錶比較</title>
 <style>
-:root{color-scheme:light dark;--bg:#eef3fb;--card:#fff;--text:#1d2433;--sub:#667089;--line:#dde4f0;--c:#2563eb}
-@media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#e8ecf6;--sub:#9aa5bd;--line:#2b3448}}
+:root{color-scheme:light dark;--bg:#fbf6ef;--card:#fff;--text:#1d2433;--sub:#667089;--line:#efe2d2;--c:#c2570c}
+@media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#f5ece0;--sub:#9aa5bd;--line:#2b3448}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:12px 14px 40px;line-height:1.5;background:var(--bg);color:var(--text)}
-a{color:#2f6fe4;text-decoration:none}a:hover{text-decoration:underline}
-.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#14b8a6);color:#fff;border-radius:22px;padding:16px 18px}
+a{color:#d9691c;text-decoration:none}a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#9a3412,#c2570c 55%,#f2ab3c);color:#fff;border-radius:22px;padding:16px 18px}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,#ffffff14 26px 34px);pointer-events:none}
 .hero>*{position:relative}
 .hero h1{font-size:1.7rem;font-weight:900;font-style:italic;margin:6px 0 4px}.hero small{color:#fffc;display:block}
@@ -25,14 +25,15 @@ button{cursor:pointer}button:disabled{opacity:.35}button.on{background:var(--c);
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .shoe{display:flex;gap:12px;align-items:flex-start}.shoe input{width:22px;height:22px;flex:none;accent-color:var(--c)}.info{flex:1;min-width:0}
 .yen{font-weight:700;font-size:.92rem}
-.pic{flex:none;width:84px;height:84px;border-radius:12px;background:linear-gradient(135deg,#dbeafe,#ccfbf1);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.75rem;color:#1e3a8a;overflow:hidden}
+.guide{margin:12px 0}.guide summary{display:inline-block;cursor:pointer;list-style:none;padding:8px 16px;border-radius:999px;background:#c2570c;color:#fff;font-weight:700}.guide summary::-webkit-details-marker{display:none}.guide summary::after{content:" ▾"}.guide[open] summary::after{content:" ▴"}.guide[open] summary{margin-bottom:8px}
+.pic{flex:none;width:84px;height:84px;border-radius:12px;background:linear-gradient(135deg,#ffedd5,#fef3c7);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.75rem;color:#9a3412;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:contain;background:#fff}.icon{font-size:2rem;line-height:1.2}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:.9rem}th{background:#2563eb1f}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:.9rem}th{background:#c2570c1f}
 </style></head><body>
 <header class="hero"><a href="index.html">← 賽事</a>
 <h1>👟 跑鞋與手錶比較</h1>
 <small>型號整理於 2026-12-28，新一代推出後需手動更新。落差、續航與價格只填有查到的；價格是美國參考價（美元），台灣售價不同。日圓是查到的日本定價（含稅），沒查到的不填，店家折扣價可能更低。</small></header>
-<h2>什麼情境選哪一類</h2>
+<details class="guide"><summary>💡 什麼情境選哪一類</summary>
 <div class="wrap"><table>
 <tr><th>情境</th><th>建議類型</th></tr>
 <tr><td>剛開始跑、只買一雙</td><td>日常慢跑；需要支撐再選穩定支撐</td></tr>
@@ -43,7 +44,7 @@ button{cursor:pointer}button:disabled{opacity:.35}button.on{background:var(--c);
 <tr><td>第一支運動錶、預算有限</td><td>入門款；要玩三鐵看「高性價比三鐵」</td></tr>
 <tr><td>三鐵</td><td>需要多項運動（鐵人）模式；長距離要先看續航</td></tr>
 </table></div>
-<small>續航是各家在不同定位模式下的數字，不能直接比。腳型差異很大，下單前建議實穿。有傷痛或明顯足內旋，請找醫師或物理治療師評估。</small>
+<small>續航是各家在不同定位模式下的數字，不能直接比。腳型差異很大，下單前建議實穿。有傷痛或明顯足內旋，請找醫師或物理治療師評估。</small></details>
 <h2>比較</h2>
 <small>勾 2–3 個就會並排比較。</small>
 <div class="wrap" id="compare"></div>

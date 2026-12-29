@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台灣運動賽事</title>
 <style>
-:root{color-scheme:light dark;--bg:#eef3fb;--card:#fff;--text:#1d2433;--sub:#667089;--line:#dde4f0;--c:#2563eb}
-@media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#e8ecf6;--sub:#9aa5bd;--line:#2b3448}}
+:root{color-scheme:light dark;--bg:#fbf6ef;--card:#fff;--text:#1d2433;--sub:#667089;--line:#efe2d2;--c:#c2570c}
+@media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#f5ece0;--sub:#9aa5bd;--line:#2b3448}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:12px 14px 40px;line-height:1.5;background:var(--bg);color:var(--text)}
-a{color:#2f6fe4;text-decoration:none}a:hover{text-decoration:underline}
-.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#14b8a6);background-size:220% 220%;animation:flow 12s ease-in-out infinite alternate;color:#fff;border-radius:22px;padding:18px 18px 0}
+a{color:#d9691c;text-decoration:none}a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#9a3412,#c2570c 55%,#f2ab3c);background-size:220% 220%;animation:flow 12s ease-in-out infinite alternate;color:#fff;border-radius:22px;padding:18px 18px 0}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,#ffffff14 26px 34px);pointer-events:none}
 .hero>*{position:relative}
 .track{height:44px;margin:10px -18px 0;background:#00000038;border-top:3px solid #fff8}
@@ -19,12 +19,12 @@ a{color:#2f6fe4;text-decoration:none}a:hover{text-decoration:underline}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0}
 .chip{font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 9px;background:#8892a826;color:var(--sub)}
-.chip.go{background:#16a34a;color:#fff}.chip.soon{background:linear-gradient(90deg,#2563eb,#0ea5a0);color:#fff}
+.chip.go{background:#16a34a;color:#fff}.chip.soon{background:linear-gradient(90deg,#c2570c,#d9691c);color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.track span{display:none}}
 .hero h1{font-size:1.85rem;font-weight:900;font-style:italic;letter-spacing:.02em;margin:0 0 4px;text-shadow:0 2px 8px #0004}.hero small{color:#fffc;display:block}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .links a,.links button{font:inherit;font-size:.9rem;color:#fff;background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:5px 13px;cursor:pointer}
-.links button[aria-expanded=true]{background:#fff;color:#1e3a8a}
+.links button[aria-expanded=true]{background:#fff;color:#9a3412}
 #pocket{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;margin-top:10px}
 h2{font-size:1.05rem;margin:1.3em 0 .5em}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
@@ -39,7 +39,7 @@ input[type=search]{flex:1;min-width:180px}
 .day{align-self:start;text-align:center;background:var(--c);color:#fff;border-radius:10px;padding:6px 2px;font-weight:700;line-height:1.25;font-size:1.02rem}
 .day span{display:block;font-size:.75rem;font-weight:500}
 .meta,small{color:var(--sub);font-size:.86rem}
-details summary{cursor:pointer;color:#2f6fe4}
+details summary{cursor:pointer;color:#d9691c}
 </style></head><body>
 <header class="hero">
 <h1>🏃 台灣運動賽事</h1>
@@ -99,7 +99,7 @@ for(const s of sites){
 for(const r of ["北部","中部","南部","東部","離島","其他"]) $("region").add(new Option(r,r));
 for(const m of [...new Set(races.filter(r=>r.date).map(r=>r.date.slice(0,7)))].sort()) $("month").add(new Option(m,m));
 let tab="run";
-const LOOK={run:["🏃","#2563eb"],trail:["⛰️","#2f8f4e"],tri:["🏊","#0f8f8a"],bike:["🚴","#d97706"],swim:["🌊","#0891b2"],major:["🏆","#b45309"],japan:["🌸","#d6457a"]};
+const LOOK={run:["🏃","#c2570c"],trail:["⛰️","#2f8f4e"],tri:["🏊","#0f8f8a"],bike:["🚴","#7c3aed"],swim:["🌊","#0891b2"],major:["🏆","#b45309"],japan:["🌸","#d6457a"]};
 const paint=()=>document.documentElement.style.setProperty("--c",LOOK[tab][1]);
 paint();
 for(const [id,label] of [["run","路跑"],["trail","越野跑"],["tri","鐵人三項"],["bike","自行車"],["swim","長泳"],["major","世界大滿貫"],["japan","日本全馬"]]){

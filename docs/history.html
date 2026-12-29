@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>歷年賽事</title>
 <style>
-:root{color-scheme:light dark;--bg:#eef3fb;--card:#fff;--text:#1d2433;--sub:#667089;--line:#dde4f0;--c:#2563eb}
-@media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#e8ecf6;--sub:#9aa5bd;--line:#2b3448}}
+:root{color-scheme:light dark;--bg:#fbf6ef;--card:#fff;--text:#1d2433;--sub:#667089;--line:#efe2d2;--c:#c2570c}
+@media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#f5ece0;--sub:#9aa5bd;--line:#2b3448}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:12px 14px 40px;line-height:1.5;background:var(--bg);color:var(--text)}
-a{color:#2f6fe4;text-decoration:none}a:hover{text-decoration:underline}
-.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#14b8a6);color:#fff;border-radius:22px;padding:16px 18px}
+a{color:#d9691c;text-decoration:none}a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#9a3412,#c2570c 55%,#f2ab3c);color:#fff;border-radius:22px;padding:16px 18px}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,#ffffff14 26px 34px);pointer-events:none}
 .hero>*{position:relative}
 .hero h1{font-size:1.7rem;font-weight:900;font-style:italic;margin:6px 0 4px}.hero small{color:#fffc;display:block}
@@ -40,7 +40,7 @@ const groups=[{"name": "*2023 南方澳海鮮馬拉松嘉年華*", "url": "https
 const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 for(let m=1;m<=12;m++)$("month").add(new Option(m+" 月",m));
 const SIZE=50;let page=0;
-const LOOK={run:["🏃","#2563eb"],trail:["⛰️","#2f8f4e"],tri:["🏊","#0f8f8a"],bike:["🚴","#d97706"],swim:["🌊","#0891b2"]};
+const LOOK={run:["🏃","#c2570c"],trail:["⛰️","#2f8f4e"],tri:["🏊","#0f8f8a"],bike:["🚴","#7c3aed"],swim:["🌊","#0891b2"]};
 function draw(){
   const q=$("q").value.trim().replace(/台/g,"臺").toUpperCase(),m=+$("month").value,c=$("cat").value;
   const hit=groups.filter(g=>(!q||g.text.includes(q))&&(!m||g.months.includes(m))&&(!c||g.category===c));
@@ -52,7 +52,7 @@ function draw(){
   $("list").replaceChildren();
   for(const g of hit.slice(page*SIZE,(page+1)*SIZE)){
     const d=el("div","","race"),a=el("a",g.name);
-    const [icon,color]=LOOK[g.category]||["🏁","#2563eb"];a.textContent=icon+" "+g.name;d.style.setProperty("--k",color);
+    const [icon,color]=LOOK[g.category]||["🏁","#c2570c"];a.textContent=icon+" "+g.name;d.style.setProperty("--k",color);
     a.href=/^https?:/.test(g.url)?g.url:"#";a.target="_blank";a.rel="noopener";
     d.append(a,el("div",g.guess),el("div",g.dates.join("、"),"meta"),el("div",g.place&&"📍 "+g.place,"meta"));
     $("list").append(d);
