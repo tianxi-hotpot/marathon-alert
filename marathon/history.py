@@ -78,7 +78,7 @@ PAGE = """<!doctype html>
 @media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#f5ece0;--sub:#9aa5bd;--line:#2b3448}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:12px 14px 40px;line-height:1.5;background:var(--bg);color:var(--text)}
-a{color:#d9691c;text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--text);text-decoration:underline;text-decoration-color:#d9691c80;text-underline-offset:3px}.hero a,.links a,.links button,a.pic,a.pbtn{text-decoration:none}a:hover{text-decoration:underline}
 .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#9a3412,#c2570c 55%,#f2ab3c);color:#fff;border-radius:22px;padding:16px 18px}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,#ffffff14 26px 34px);pointer-events:none}
 .hero>*{position:relative}
