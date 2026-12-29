@@ -7,7 +7,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#f5ece0;--sub:#9aa5bd;--line:#2b3448}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:12px 14px 40px;line-height:1.5;background:var(--bg);color:var(--text)}
-a{color:#d9691c;text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--text);text-decoration:underline;text-decoration-color:#d9691c80;text-underline-offset:3px}.hero a,.links a,.links button,a.pic,a.pbtn{text-decoration:none}a:hover{text-decoration:underline}
 .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#9a3412,#c2570c 55%,#f2ab3c);background-size:220% 220%;animation:flow 12s ease-in-out infinite alternate;color:#fff;border-radius:22px;padding:18px 18px 0}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,#ffffff14 26px 34px);pointer-events:none}
 .hero>*{position:relative}
@@ -39,7 +39,7 @@ input[type=search]{flex:1;min-width:180px}
 .day{align-self:start;text-align:center;background:var(--c);color:#fff;border-radius:10px;padding:6px 2px;font-weight:700;line-height:1.25;font-size:1.02rem}
 .day span{display:block;font-size:.75rem;font-weight:500}
 .meta,small{color:var(--sub);font-size:.86rem}
-details summary{cursor:pointer;color:#d9691c}
+details summary{cursor:pointer;color:var(--text)}
 </style></head><body>
 <header class="hero">
 <h1>🏃 台灣運動賽事</h1>
