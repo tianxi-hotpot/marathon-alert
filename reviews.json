@@ -1,0 +1,237 @@
+[
+ {
+  "match": [
+   "東京馬拉松",
+   "東京マラソン"
+  ],
+  "points": [
+   "沿途市民和志工應援很熱情，志工中長者不少",
+   "市中心整條大馬路封給跑者，沒有貓眼石，但有跑者覺得路面硬、腳底容易痛",
+   "進場安檢嚴，飲料、雨傘有限制（早年經驗，以當年公告為準）"
+  ],
+  "warn": "",
+  "sources": [
+   {
+    "name": "微笑台灣",
+    "url": "https://smiletaiwan.cw.com.tw/article/9063"
+   },
+   {
+    "name": "方格子",
+    "url": "https://vocus.cc/article/67df6c0afd89780001e5029a"
+   },
+   {
+    "name": "關鍵評論網",
+    "url": "https://www.thenewslens.com/article/90761"
+   }
+  ]
+ },
+ {
+  "match": [
+   "波士頓馬拉松"
+  ],
+  "points": [
+   "前段連續下坡容易衝太快、傷股四頭肌，後面還有牛頓坡",
+   "起跑前要在選手村等幾個小時，帶可以丟的舊衣保暖",
+   "四月天氣多變，遇到熱天很容易抽筋"
+  ],
+  "warn": "需達 BQ 成績或走慈善、旅行團名額",
+  "sources": [
+   {
+    "name": "Marathon Sports",
+    "url": "https://www.marathonsports.com/blog/your-complete-roadmap-for-the-boston-marathon"
+   },
+   {
+    "name": "Women's Running",
+    "url": "https://www.womensrunning.com/events/world-marathon-majors/everything-you-need-to-know-about-boston-marathon-course/"
+   },
+   {
+    "name": "Yahoo Sports 跑者紀錄",
+    "url": "https://sports.yahoo.com/grateful-beast-boston-marathon-021200574.html"
+   }
+  ]
+ },
+ {
+  "match": [
+   "倫敦馬拉松"
+  ],
+  "points": [
+   "格林威治、倫敦塔橋、白金漢宮終點一帶觀眾最多，其他路段多是在地居民加油",
+   "慈善募款與變裝跑者很多，嘉年華氣氛濃"
+  ],
+  "warn": "",
+  "sources": [
+   {
+    "name": "關鍵評論網",
+    "url": "https://www.thenewslens.com/article/121872"
+   },
+   {
+    "name": "fitz.hk",
+    "url": "https://fitz.hk/?p=59388"
+   }
+  ]
+ },
+ {
+  "match": [
+   "柏林馬拉松"
+  ],
+  "points": [
+   "賽道非常平，起跑一興奮容易超速，建議後半加速",
+   "人多、沿途加油熱烈，通過布蘭登堡門是一大亮點",
+   "天氣不保證好，有跑者遇到下雨"
+  ],
+  "warn": "",
+  "sources": [
+   {
+    "name": "Brooks",
+    "url": "https://www.brooksrunning.com/en_de/blog/advice-tips/race-advice-berlin-marathon.html"
+   },
+   {
+    "name": "fitz.hk 跑者紀錄",
+    "url": "https://fitz.hk/sports/running/柏林馬拉松-跑手的幾秒糾結"
+   }
+  ]
+ },
+ {
+  "match": [
+   "芝加哥馬拉松"
+  ],
+  "points": [
+   "賽道平、適合拚成績，觀眾非常多",
+   "起跑不久的隧道會讓 GPS 配速亂跳，前段靠體感"
+  ],
+  "warn": "",
+  "sources": [
+   {
+    "name": "跑者部落格（2024）",
+    "url": "https://tenthingsithinkabout.squarespace.com/blog/2024/10/15/chicago-marathon-2024"
+   },
+   {
+    "name": "Canadian Running",
+    "url": "https://www.pressreader.com/canada/canadian-running/20130615/282162173802601"
+   }
+  ]
+ },
+ {
+  "match": [
+   "紐約馬拉松"
+  ],
+  "points": [
+   "跨五個行政區，氣氛是最常被稱讚的部分",
+   "要過五座橋，後段往中央公園有爬坡，容易在 32K 附近撞牆"
+  ],
+  "warn": "",
+  "sources": [
+   {
+    "name": "世界日報",
+    "url": "https://www.worldjournal.com/wj/story/121382/9113578"
+   },
+   {
+    "name": "跑者貼文",
+    "url": "https://bg.linkedin.com/in/ilia-tretiakov-dev"
+   }
+  ]
+ },
+ {
+  "match": [
+   "雪梨馬拉松"
+  ],
+  "points": [
+   "開跑沒多久就上港灣大橋，終點在歌劇院",
+   "坡多、彎多，總爬升超過 300 公尺，不適合硬拚 PB",
+   "跟台灣時差只有 2 小時；起點清晨偏冷"
+  ],
+  "warn": "",
+  "sources": [
+   {
+    "name": "天下雜誌",
+    "url": "https://www.cw.com.tw/article/5137391"
+   },
+   {
+    "name": "文學城跑者紀錄（2026）",
+    "url": "https://www.wenxuecity.com/blog/202609/37303/240.html"
+   },
+   {
+    "name": "Time Out",
+    "url": "https://www.timeout.com/sydney/news/a-runners-guide-to-the-sydney-marathon-5-tips-from-someone-whos-done-it-071726"
+   }
+  ]
+ },
+ {
+  "match": [
+   "開普敦馬拉松"
+  ],
+  "points": [
+   "2025 年因強風在比賽當天清晨臨時取消，訂機票住宿要留彈性",
+   "中文心得還很少"
+  ],
+  "warn": "",
+  "sources": [
+   {
+    "name": "跑者貼文",
+    "url": "https://za.linkedin.com/in/jaco-venter-aa421634"
+   }
+  ]
+ },
+ {
+  "match": [
+   "大阪マラソン"
+  ],
+  "points": [
+   "路線大致平坦，後段有一段上橋的坡",
+   "市區應援很熱鬧，後段有商店街的大型補給",
+   "人多分批起跑，後面區要等一陣子才過起跑線"
+  ],
+  "warn": "",
+  "sources": [
+   {
+    "name": "經濟通 領隊紀錄（早年）",
+    "url": "https://www.etnet.com.hk/www/tc/health/104103"
+   },
+   {
+    "name": "FUN! JAPAN（含廣告）",
+    "url": "https://www.fun-japan.jp/tw/articles/14526"
+   }
+  ]
+ },
+ {
+  "match": [
+   "京都マラソン"
+  ],
+  "points": [
+   "起伏比東京明顯，35K 後進市區還有一段陡坡",
+   "關門點多，沿途經過嵐山等名勝、居民應援熱情"
+  ],
+  "warn": "",
+  "sources": [
+   {
+    "name": "聯合新聞網 跑者投稿",
+    "url": "https://udn.com/news/story/7272/9545928"
+   },
+   {
+    "name": "fitz.hk",
+    "url": "https://fitz.hk/?p=28500"
+   }
+  ]
+ },
+ {
+  "match": [
+   "名古屋ウィメンズマラソン"
+  ],
+  "points": [
+   "市區賽道、起伏少，限時 7 小時",
+   "後面區起跑要等 10 分鐘以上，起跑區風大偏冷",
+   "補給和市民加油很豐富"
+  ],
+  "warn": "限女性參加",
+  "sources": [
+   {
+    "name": "JTB",
+    "url": "https://www.jtb.co.jp/sports/yell/category/event/2026/202604_01.asp"
+   },
+   {
+    "name": "fitz.hk 跑者紀錄",
+    "url": "https://fitz.hk/?p=55844"
+   }
+  ]
+ }
+]

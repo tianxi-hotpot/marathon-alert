@@ -259,23 +259,55 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台灣運動賽事</title>
 <style>
-:root{color-scheme:light dark}
-body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:16px;line-height:1.5}
-h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.1rem;border-bottom:2px solid #8886;margin:1.4em 0 .2em}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-input,select{font:inherit;padding:6px 8px;border:1px solid #8888;border-radius:6px}
+:root{color-scheme:light dark;--bg:#eef3fb;--card:#fff;--text:#1d2433;--sub:#667089;--line:#dde4f0;--c:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#e8ecf6;--sub:#9aa5bd;--line:#2b3448}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:12px 14px 40px;line-height:1.5;background:var(--bg);color:var(--text)}
+a{color:#2f6fe4;text-decoration:none}a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#14b8a6);background-size:220% 220%;animation:flow 12s ease-in-out infinite alternate;color:#fff;border-radius:22px;padding:18px 18px 0}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,#ffffff14 26px 34px);pointer-events:none}
+.hero>*{position:relative}
+.track{height:44px;margin:10px -18px 0;background:#00000038;border-top:3px solid #fff8}
+.track::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #ffffff80}
+.track span{position:absolute;z-index:1;top:6px;left:100%;font-size:1.5rem;animation:run 9s linear infinite}
+.track span:nth-child(2){animation-duration:7s;animation-delay:-3s}.track span:nth-child(3){animation-duration:11s;animation-delay:-6s}
+@keyframes run{to{left:-12%}}@keyframes flow{to{background-position:100% 100%}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0}
+.chip{font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 9px;background:#8892a826;color:var(--sub)}
+.chip.go{background:#16a34a;color:#fff}.chip.soon{background:linear-gradient(90deg,#2563eb,#0ea5a0);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.track span{display:none}}
+.hero h1{font-size:1.85rem;font-weight:900;font-style:italic;letter-spacing:.02em;margin:0 0 4px;text-shadow:0 2px 8px #0004}.hero small{color:#fffc;display:block}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a,.links button{font:inherit;font-size:.9rem;color:#fff;background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:5px 13px;cursor:pointer}
+.links button[aria-expanded=true]{background:#fff;color:#1e3a8a}
+#pocket{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;margin-top:10px}
+h2{font-size:1.05rem;margin:1.3em 0 .5em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.tabs button{font:inherit;font-size:.92rem;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;cursor:pointer}
+.tabs button.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit}
 input[type=search]{flex:1;min-width:180px}
-.race{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #8883}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tabs button{font:inherit;padding:6px 14px;border:1px solid #8888;border-radius:20px;background:transparent;color:inherit;cursor:pointer}.tabs button.on{background:#2563eb;border-color:#2563eb;color:#fff}
-.day{font-weight:700}.meta,small{opacity:.75;font-size:.88rem}
+.race{display:grid;grid-template-columns:62px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 3px #0000000f;animation:in .35s ease both;transition:transform .15s,box-shadow .15s}
+.race:hover{transform:translateY(-3px);box-shadow:0 8px 20px #00000022}.tabs button:active{transform:scale(.95)}
+.race a{font-weight:700}
+.day{align-self:start;text-align:center;background:var(--c);color:#fff;border-radius:10px;padding:6px 2px;font-weight:700;line-height:1.25;font-size:1.02rem}
+.day span{display:block;font-size:.75rem;font-weight:500}
+.meta,small{color:var(--sub);font-size:.86rem}
+details summary{cursor:pointer;color:#2f6fe4}
 </style></head><body>
-<p><a href="history.html">📅 歷年賽事 →</a>　<a href="gear.html">👟⌚ 跑鞋與手錶比較 →</a></p>
-<h1>台灣運動賽事</h1>
+<header class="hero">
+<h1>🏃 台灣運動賽事</h1>
 <small>__NOTE__</small>
+<div class="links"><button id="pbtn" type="button" aria-expanded="false">⭐ 口袋名單公告</button><a href="history.html">📅 歷年賽事</a><a href="gear.html">👟 跑鞋與手錶</a></div>
+<div class="track" aria-hidden="true"><span>🏃</span><span>🚴</span><span>🏃‍♀️</span></div>
+</header>
+<div id="pocket" hidden>
 <h2>口袋名單：官網公告</h2>
 <small>直接讀官網文字，可能含舊公告；「新」表示 7 天內才出現。讀不到或沒公告時請點進去看。</small>
 <div id="sites"></div>
-<h2>全部賽事</h2>
+</div>
 <div class="tabs" id="tabs"></div>
 <small>報名狀態來自彙整網站，常有延遲。即使沒顯示「報名中」，也請點進報名頁確認。</small>
 <div class="bar">
@@ -289,7 +321,29 @@ input[type=search]{flex:1;min-width:180px}
 <script>
 const races=__DATA__, $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
-for(const s of __SITES__){
+const sites=__SITES__, reviews=__REVIEWS__;
+const nnew=sites.filter(s=>s.lines.some(l=>l.new)).length;
+if(nnew)$("pbtn").textContent+=`（🆕 ${nnew}）`;
+$("pbtn").onclick=()=>{const p=$("pocket");p.hidden=!p.hidden;$("pbtn").setAttribute("aria-expanded",!p.hidden)};
+const link=(text,url)=>{const a=el("a",text);a.href=url;a.target="_blank";a.rel="noopener";return a};
+const search=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
+function review(r){
+  const x=el("details","","meta"),v=reviews.find(v=>v.match.some(k=>r.name.startsWith(k)));
+  const name=r.name.replace(/[（(].*$/,"").replace(/20\d\d/,"").trim();
+  x.append(el("summary",v?"💬 跑者心得":"💬 找心得"));
+  if(v){
+    if(v.warn)x.append(el("div","⚠️ "+v.warn));
+    for(const p of v.points)x.append(el("div","・"+p));
+    const src=el("div","來源：");
+    v.sources.forEach((s,i)=>src.append(i?"、":"",link(s.name,s.url)));
+    x.append(src);
+  }
+  const more=el("div","更多：");
+  more.append(link("中文心得",search(name+" 心得")));
+  if(r.category==="japan")more.append("、",link("日文完走記",search(name+" 感想 完走記")));
+  x.append(more);return x;
+}
+for(const s of sites){
   const d=el("details"),sum=el("summary",""),a=el("a","前往官網");
   const fresh=s.lines.some(l=>l.new);
   sum.textContent=`${fresh?"🆕 ":""}${s.name}${s.error?"（讀不到）":s.lines.length?"":"（沒抓到公告）"}`;
@@ -301,9 +355,12 @@ for(const s of __SITES__){
 for(const r of ["北部","中部","南部","東部","離島","其他"]) $("region").add(new Option(r,r));
 for(const m of [...new Set(races.filter(r=>r.date).map(r=>r.date.slice(0,7)))].sort()) $("month").add(new Option(m,m));
 let tab="run";
+const LOOK={run:["🏃","#2563eb"],trail:["⛰️","#2f8f4e"],tri:["🏊","#0f8f8a"],bike:["🚴","#d97706"],swim:["🌊","#0891b2"],major:["🏆","#b45309"],japan:["🌸","#d6457a"]};
+const paint=()=>document.documentElement.style.setProperty("--c",LOOK[tab][1]);
+paint();
 for(const [id,label] of [["run","路跑"],["trail","越野跑"],["tri","鐵人三項"],["bike","自行車"],["swim","長泳"],["major","世界大滿貫"],["japan","日本全馬"]]){
-  const b=el("button",`${label}（${races.filter(r=>r.category===id).length}）`,id===tab?"on":"");
-  b.onclick=()=>{tab=id;for(const x of $("tabs").children)x.className=x===b?"on":"";$("dist").value="";$("dist").hidden=id!=="run"&&id!=="trail";$("region").value="";$("region").hidden=id==="major"||id==="japan";draw()};
+  const b=el("button",`${LOOK[id][0]} ${label}（${races.filter(r=>r.category===id).length}）`,id===tab?"on":"");
+  b.onclick=()=>{tab=id;paint();for(const x of $("tabs").children)x.className=x===b?"on":"";$("dist").value="";$("dist").hidden=id!=="run"&&id!=="trail";$("region").value="";$("region").hidden=id==="major"||id==="japan";draw()};
   $("tabs").append(b);
 }
 function draw(){
@@ -318,9 +375,18 @@ function draw(){
     const row=el("div","","race"),body=el("div"),a=el("a",r.name);
     a.href=r.url;a.target="_blank";a.rel="noopener";
     const when=r.date?`${r.date.slice(5).replace("-","/")}（${"日一二三四五六"[new Date(r.date+"T00:00:00Z").getUTCDay()]}）`:"待公告";
-    row.append(el("div",when,"day"),body);
-    body.append(a,el("div",[r.place,r.distances.join(" / ")].filter(Boolean).join("｜"),"meta"),
+    const day=el("div",r.date?r.date.slice(5).replace("-","/"):"待公告","day");
+    if(r.date)day.append(el("span","週"+when.slice(-2,-1)));
+    row.append(day,body);
+    const chips=el("div","","chips");
+    if(r.date){const n=Math.round((Date.parse(r.date)-Date.parse(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"})))/864e5);
+      chips.append(el("span",n<0?"已結束":n===0?"🔥 就是今天":`⏱️ 倒數 ${n} 天`,n>=0&&n<=30?"chip soon":"chip"))}
+    const st=r.signup||"";
+    if(/已截止|已額滿|已結束/.test(st))chips.append(el("span","報名截止","chip"));
+    else if(/報名中|受付中|開放報名/.test(st))chips.append(el("span","✅ 報名中","chip go"));
+    body.append(a,el("div",[r.place&&"📍 "+r.place,r.distances.join(" / ")].filter(Boolean).join("｜"),"meta"),chips,
       el("div",`報名（${r.source}）：${r.signup||"未註明"}${r.other?"｜"+r.other:""}`,"meta"));
+    if(r.category==="major"||r.category==="japan")body.append(review(r));
     $("list").append(row);
   }
 }
@@ -353,10 +419,14 @@ def official(config, seen, today, fetch=web.fetch):
     return sorted(out, key=lambda x: not any(l["new"] for l in x["lines"]))
 
 
-def render(races, note, sites=()):
+def render(races, note, sites=(), reviews=None):
+    if reviews is None:
+        path = ROOT / "reviews.json"
+        reviews = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    reviews = json.dumps(reviews, ensure_ascii=False).replace("<", "\\u003c")
     data = json.dumps(races, ensure_ascii=False).replace("<", "\\u003c")
     sites = json.dumps(list(sites), ensure_ascii=False).replace("<", "\\u003c")
-    return PAGE.replace("__NOTE__", note).replace("__SITES__", sites).replace("__DATA__", data)
+    return PAGE.replace("__NOTE__", note).replace("__SITES__", sites).replace("__REVIEWS__", reviews).replace("__DATA__", data)
 
 
 def main():
