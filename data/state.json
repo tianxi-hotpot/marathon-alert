@@ -93,13 +93,13 @@
   },
   "https://www.khm.com.tw": {
    "seen": [],
-   "fails": 5
+   "fails": 6
   },
   "https://www.sportsnet.org.tw/": {
    "seen": [
     "報名查詢Registration Inquiry"
    ],
-   "fails": 1
+   "fails": 0
   },
   "https://aims-worldrunning.org/races/10436.html": {
    "seen": [],
@@ -1254,6 +1254,11 @@
    "date": "2027-12-05",
    "place": "台中市",
    "signup": "報名中"
+  },
+  "跑者廣場|2027 第二屆冬山河馬拉松": {
+   "date": "2027-05-29",
+   "place": "冬山火車站橋下",
+   "signup": "~ 4月15日"
   }
  },
  "gear_sources": [
