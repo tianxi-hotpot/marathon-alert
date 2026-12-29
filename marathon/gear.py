@@ -89,19 +89,35 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>跑鞋與手錶比較</title>
 <style>
-:root{color-scheme:light dark}
-body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:16px;line-height:1.5}
-h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.1rem;border-bottom:2px solid #8886;margin:1.4em 0 .4em}
-button,select{font:inherit;padding:6px 12px;border:1px solid #8888;border-radius:20px;background:transparent;color:inherit}
-button.on{background:#2563eb;border-color:#2563eb;color:#fff}
-.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.shoe{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #8883}.shoe input{width:20px;height:20px;flex:none}
-.meta,small{opacity:.75;font-size:.88rem}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #8886;padding:6px;text-align:left;vertical-align:top;font-size:.9rem}
+:root{color-scheme:light dark;--bg:#eef3fb;--card:#fff;--text:#1d2433;--sub:#667089;--line:#dde4f0;--c:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#e8ecf6;--sub:#9aa5bd;--line:#2b3448}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:12px 14px 40px;line-height:1.5;background:var(--bg);color:var(--text)}
+a{color:#2f6fe4;text-decoration:none}a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#14b8a6);color:#fff;border-radius:22px;padding:16px 18px}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,#ffffff14 26px 34px);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:1.7rem;font-weight:900;font-style:italic;margin:6px 0 4px}.hero small{color:#fffc;display:block}
+.hero a{display:inline-block;color:#fff;background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:4px 13px;font-size:.9rem}
+h2{font-size:1.1rem;margin:1.4em 0 .5em;border-left:5px solid var(--c);padding-left:9px}
+input,select,button{font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text)}
+button{cursor:pointer}button:disabled{opacity:.35}button.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}input[type=search]{flex:1;min-width:180px}
+.meta,small{color:var(--sub);font-size:.86rem}
+.race,.shoe,.news{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 3px #0000000f;animation:in .35s ease both;transition:transform .15s,box-shadow .15s}
+.race{border-left:5px solid var(--k,var(--c))}.race a,.news a{font-weight:700}
+.race:hover,.shoe:hover{transform:translateY(-3px);box-shadow:0 8px 20px #00000022}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.shoe{display:flex;gap:12px;align-items:flex-start}.shoe input{width:22px;height:22px;flex:none;accent-color:var(--c)}.info{flex:1;min-width:0}
+.yen{font-weight:700;font-size:.92rem}
+.pic{flex:none;width:84px;height:84px;border-radius:12px;background:linear-gradient(135deg,#dbeafe,#ccfbf1);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.75rem;color:#1e3a8a;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;background:#fff}.icon{font-size:2rem;line-height:1.2}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:.9rem}th{background:#2563eb1f}
 </style></head><body>
-<p><a href="index.html">← 賽事</a></p>
-<h1>跑鞋與手錶比較</h1>
-<small>型號整理於 __CHECKED__，新一代推出後需手動更新。落差、續航與價格只填有查到的；價格是美國參考價（美元），台灣售價不同。</small>
+<header class="hero"><a href="index.html">← 賽事</a>
+<h1>👟 跑鞋與手錶比較</h1>
+<small>型號整理於 __CHECKED__，新一代推出後需手動更新。落差、續航與價格只填有查到的；價格是美國參考價（美元），台灣售價不同。日圓是查到的日本定價（含稅），沒查到的不填，店家折扣價可能更低。</small></header>
 <h2>什麼情境選哪一類</h2>
 <div class="wrap"><table>
 <tr><th>情境</th><th>建議類型</th></tr>
@@ -125,14 +141,15 @@ button.on{background:#2563eb;border-color:#2563eb;color:#fff}
 <script>
 const items=__ITEMS__,news=__NEWS__,$=id=>document.getElementById(id);
 const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
-const picked=[],name=s=>`${s.brand} ${s.model}`,specName=()=>kind==="watch"?"GPS 續航":"落差",usd=s=>s.usd===null?"—":"US$"+s.usd;
+const picked=[],name=s=>`${s.brand} ${s.model}`,specName=()=>kind==="watch"?"GPS 續航":"落差",usd=s=>s.usd===null?"—":"US$"+s.usd,jpy=s=>s.jpy?"¥"+s.jpy.toLocaleString("en-US"):"—";
+const photos=s=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(name(s));
 const search=s=>"https://www.google.com/search?q="+encodeURIComponent(name(s)+" 台灣 價格");
 let kind="road";
 function compare(){
   const box=$("compare");box.replaceChildren();
   if(picked.length<2)return;
   const t=el("table");
-  for(const [label,f] of [["型號",name],["類型",s=>s.cat],["適合時機",s=>s.use],["特色",s=>s.note],[specName(),s=>s.spec],["參考價",usd]]){
+  for(const [label,f] of [["型號",name],["類型",s=>s.cat],["適合時機",s=>s.use],["特色",s=>s.note],[specName(),s=>s.spec],["美國參考價",usd],["日本定價（含稅）",jpy]]){
     const tr=el("tr");tr.append(el("th",label));
     for(const s of picked)tr.append(el("td",f(s)));
     t.append(tr);
@@ -148,15 +165,27 @@ function options(){
 function draw(){
   $("list").replaceChildren();
   for(const s of items.filter(s=>s.kind===kind&&(!$("cat").value||s.cat===$("cat").value)&&(!$("brand").value||s.brand===$("brand").value))){
-    const row=el("div","","shoe"),box=el("input"),body=el("div"),a=el("a","查台灣價格");
+    const row=el("div","","shoe"),box=el("input"),body=el("div","","info"),a=el("a","💰 查台灣價格");
+    const pic=el("a","","pic");pic.href=photos(s);pic.target="_blank";pic.rel="noopener";pic.title="看照片 "+name(s);
+    const holder=()=>[el("span",{road:"👟",trail:"🥾",watch:"⌚"}[s.kind],"icon"),el("span","看照片")];
+    if((s.img||"").startsWith("https://")||(s.img||"").startsWith("img/")){
+      const im=el("img");im.alt=name(s);im.loading="lazy";
+      im.onerror=()=>{pic.href=photos(s);pic.title="看照片 "+name(s);pic.replaceChildren(...holder())};
+      im.src=s.img;pic.append(im);
+      if(s.page&&!s.credit){pic.href=s.page;pic.title="圖片來自官網 "+name(s)}
+    }else pic.append(...holder());
     box.type="checkbox";box.checked=picked.includes(s);box.setAttribute("aria-label","比較 "+name(s));
     box.onchange=()=>{
       if(box.checked){picked.push(s);if(picked.length>3)picked.shift()}else picked.splice(picked.indexOf(s),1);
       compare();draw();
     };
     a.href=search(s);a.target="_blank";a.rel="noopener";
-    body.append(el("strong",name(s)),el("div",`${s.cat}｜${s.use}`),el("div",`${s.note}｜${specName()} ${s.spec}｜${usd(s)}`,"meta"),a);
-    row.append(box,body);$("list").append(row);
+    body.append(el("strong",name(s)),el("div",`${s.cat}｜${s.use}`),el("div",`${s.note}｜${specName()} ${s.spec}｜${usd(s)}`,"meta"));
+    if(s.jpy)body.append(el("div","🇯🇵 日本定價 "+jpy(s)+"（含稅）","yen"));
+    body.append(a);
+    if(s.img&&(s.credit||s.page))body.append(el("div",s.credit?"照片："+s.credit:"照片來自品牌官網，點圖前往","meta"));
+    if(s.kind!=="watch"){const j=el("a","🇯🇵 查日本價格");j.href="https://www.google.com/search?q="+encodeURIComponent(name(s)+" 価格 税込");j.target="_blank";j.rel="noopener";body.append("　",j)}
+    row.append(pic,body,box);$("list").append(row);
   }
 }
 for(const [id,label] of [["road","路跑鞋"],["trail","越野跑鞋"],["watch","運動手錶"]]){
@@ -167,7 +196,7 @@ for(const [id,label] of [["road","路跑鞋"],["trail","越野跑鞋"],["watch",
 function drawNews(){
 $("news").replaceChildren();
 for(const n of news.filter(n=>n.kind===kind).slice(0,20)){
-  const d=el("div"),a=el("a",n.title);a.href=/^https?:/.test(n.url)?n.url:"#";a.target="_blank";a.rel="noopener";
+  const d=el("div","","news"),a=el("a",n.title);a.href=/^https?:/.test(n.url)?n.url:"#";a.target="_blank";a.rel="noopener";
   d.append(a,el("div",`${n.date}｜${n.source}`,"meta"));$("news").append(d);
 }
 if(!$("news").children.length)$("news").textContent="目前沒有新消息。";
@@ -181,6 +210,14 @@ options();draw();drawNews();
 def build(state):
     """寫出 docs/gear.html。"""
     data = json.loads((ROOT / "gear.json").read_text(encoding="utf-8"))
+    try:
+        photos = json.loads((ROOT / "data" / "photos.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        photos = {}
+    for item in data["items"]:
+        got = photos.get(f"{item['brand']} {item['model']}", {})
+        if got.get("page") and got["page"] == item.get("page"):
+            item["img"] = got["img"]
     safe = lambda x: json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")
     html = (PAGE.replace("__CHECKED__", data["checked"]).replace("__ITEMS__", safe(data["items"]))
             .replace("__NEWS__", safe(state.get("gear_news", []))))

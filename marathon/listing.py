@@ -329,7 +329,7 @@ const link=(text,url)=>{const a=el("a",text);a.href=url;a.target="_blank";a.rel=
 const search=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
 function review(r){
   const x=el("details","","meta"),v=reviews.find(v=>v.match.some(k=>r.name.startsWith(k)));
-  const name=r.name.replace(/[（(].*$/,"").replace(/20\d\d/,"").trim();
+  const name=r.name.replace(/[（(].*$/,"").replace(/20\\d\\d/,"").trim();
   x.append(el("summary",v?"💬 跑者心得":"💬 找心得"));
   if(v){
     if(v.warn)x.append(el("div","⚠️ "+v.warn));

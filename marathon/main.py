@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import calendar_file, dates, web, gear
+from . import calendar_file, dates, web, gear, photos
 
 ROOT = Path(__file__).resolve().parent.parent
 KEYWORDS = re.compile(r"報名|早鳥|抽籤|登記|額滿|簡章|截止")
@@ -242,6 +242,10 @@ def main():
         path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
         (ROOT / "docs").mkdir(exist_ok=True)
         (ROOT / "docs" / "calendar.ics").write_bytes(ics.encode("utf-8"))
+        try:
+            photos.update(json.loads((ROOT / "gear.json").read_text(encoding="utf-8"))["items"], web.fetch, today)
+        except Exception as e:
+            print(f"更新照片失敗: {e}")
         gear.build(state)
     if failed:  # 成功的人已收到，狀態照存；仍亮紅燈提醒
         raise SystemExit(f"第 {sorted(failed)} 個收件者沒收到，原因見上方")

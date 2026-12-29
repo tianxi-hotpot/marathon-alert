@@ -74,18 +74,31 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>歷年賽事</title>
 <style>
-:root{color-scheme:light dark}
-body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:16px;line-height:1.5}
-h1{font-size:1.5rem;margin:.2em 0}
-input,select,button{font:inherit;padding:6px 8px;border:1px solid #8888;border-radius:6px;background:transparent;color:inherit}
-option{color:initial}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}input{flex:1;min-width:180px}
-.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:16px 0}button:disabled{opacity:.35}
-.race{padding:10px 0;border-bottom:1px solid #8883}.meta,small{opacity:.75;font-size:.88rem}
+:root{color-scheme:light dark;--bg:#eef3fb;--card:#fff;--text:#1d2433;--sub:#667089;--line:#dde4f0;--c:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#10141d;--card:#1a2030;--text:#e8ecf6;--sub:#9aa5bd;--line:#2b3448}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:12px 14px 40px;line-height:1.5;background:var(--bg);color:var(--text)}
+a{color:#2f6fe4;text-decoration:none}a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#14b8a6);color:#fff;border-radius:22px;padding:16px 18px}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,#ffffff14 26px 34px);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:1.7rem;font-weight:900;font-style:italic;margin:6px 0 4px}.hero small{color:#fffc;display:block}
+.hero a{display:inline-block;color:#fff;background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:4px 13px;font-size:.9rem}
+h2{font-size:1.1rem;margin:1.4em 0 .5em;border-left:5px solid var(--c);padding-left:9px}
+input,select,button{font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text)}
+button{cursor:pointer}button:disabled{opacity:.35}button.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}input[type=search]{flex:1;min-width:180px}
+.meta,small{color:var(--sub);font-size:.86rem}
+.race,.shoe,.news{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 3px #0000000f;animation:in .35s ease both;transition:transform .15s,box-shadow .15s}
+.race{border-left:5px solid var(--k,var(--c))}.race a,.news a{font-weight:700}
+.race:hover,.shoe:hover{transform:translateY(-3px);box-shadow:0 8px 20px #00000022}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:16px 0}
 </style></head><body>
-<p><a href="index.html">← 賽事</a></p>
-<h1>歷年賽事</h1>
-<small>查往年什麼時候辦。「往年多在」只是依過去日期推估，不代表今年確定舉辦，請以主辦公告為準。資料可能有缺漏；賽事改名會被當成不同場。</small>
+<header class="hero"><a href="index.html">← 賽事</a>
+<h1>📅 歷年賽事</h1>
+<small>查往年什麼時候辦。「往年多在」只是依過去日期推估，不代表今年確定舉辦，請以主辦公告為準。資料可能有缺漏；賽事改名會被當成不同場。</small></header>
 <div class="bar">
 <input type="search" id="q" placeholder="搜尋賽事名稱或地點，例如：太魯閣">
 <select id="month"><option value="">全部月份</option></select>
@@ -98,6 +111,7 @@ const groups=__DATA__,$=id=>document.getElementById(id);
 const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 for(let m=1;m<=12;m++)$("month").add(new Option(m+" 月",m));
 const SIZE=50;let page=0;
+const LOOK={run:["🏃","#2563eb"],trail:["⛰️","#2f8f4e"],tri:["🏊","#0f8f8a"],bike:["🚴","#d97706"],swim:["🌊","#0891b2"]};
 function draw(){
   const q=$("q").value.trim().replace(/台/g,"臺").toUpperCase(),m=+$("month").value,c=$("cat").value;
   const hit=groups.filter(g=>(!q||g.text.includes(q))&&(!m||g.months.includes(m))&&(!c||g.category===c));
@@ -109,8 +123,9 @@ function draw(){
   $("list").replaceChildren();
   for(const g of hit.slice(page*SIZE,(page+1)*SIZE)){
     const d=el("div","","race"),a=el("a",g.name);
+    const [icon,color]=LOOK[g.category]||["🏁","#2563eb"];a.textContent=icon+" "+g.name;d.style.setProperty("--k",color);
     a.href=/^https?:/.test(g.url)?g.url:"#";a.target="_blank";a.rel="noopener";
-    d.append(a,el("div",g.guess),el("div",g.dates.join("、"),"meta"),el("div",g.place,"meta"));
+    d.append(a,el("div",g.guess),el("div",g.dates.join("、"),"meta"),el("div",g.place&&"📍 "+g.place,"meta"));
     $("list").append(d);
   }
 }
