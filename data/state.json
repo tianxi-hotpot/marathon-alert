@@ -93,7 +93,7 @@
   },
   "https://www.khm.com.tw": {
    "seen": [],
-   "fails": 10
+   "fails": 11
   },
   "https://www.sportsnet.org.tw/": {
    "seen": [
@@ -1269,6 +1269,13 @@
   "the5krunner"
  ],
  "gear_news": [
+  {
+   "title": "Mizuno Hyperwarp Pure 2 Review: Pure, unfiltered fun",
+   "url": "https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-pure-2-review/",
+   "date": "2026-12-30",
+   "source": "Believe in the Run",
+   "kind": "road"
+  },
   {
    "title": "This is Mizuno's best racing shoe (but you can't buy it)",
    "url": "https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-96-review/",
