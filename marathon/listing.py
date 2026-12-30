@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
-from . import dates, web
+from . import dates, verify, web
 from .main import KEYWORDS, informative
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -365,7 +365,7 @@ for(const [id,label] of [["run","路跑"],["trail","越野跑"],["tri","鐵人�
 }
 function draw(){
   const q=$("q").value.trim().replace(/台/g,"臺"),g=$("region").value,d=$("dist").value,m=$("month").value;
-  const hit=races.filter(r=>r.category===tab&&(!q||(r.name+r.place).replace(/台/g,"臺").includes(q))&&(!g||r.region===g)&&(!d||r[d])&&(!m||r.date.startsWith(m))&&(!$("open").checked||!/已截止|已額滿|已結束/.test(r.signup||"")));
+  const hit=races.filter(r=>r.category===tab&&(!q||(r.name+r.place).replace(/台/g,"臺").includes(q))&&(!g||r.region===g)&&(!d||r[d])&&(!m||r.date.startsWith(m))&&(!$("open").checked||!(r.verified?r.verified.status==="closed":/已截止|已額滿|已結束/.test(r.signup||""))));
   $("count").textContent=`共 ${hit.length} 場`;
   $("list").replaceChildren();
   let last="";
@@ -373,7 +373,7 @@ function draw(){
     const mon=r.date?r.date.slice(0,7):"日期待公告";
     if(mon!==last){$("list").append(el("h2",mon));last=mon}
     const row=el("div","","race"),body=el("div"),a=el("a",r.name);
-    a.href=r.url;a.target="_blank";a.rel="noopener";
+    a.href=r.official===false?"https://www.google.com/search?q="+encodeURIComponent(r.name+" 報名 簡章 主辦"):r.url;a.target="_blank";a.rel="noopener";
     const when=r.date?`${r.date.slice(5).replace("-","/")}（${"日一二三四五六"[new Date(r.date+"T00:00:00Z").getUTCDay()]}）`:"待公告";
     const day=el("div",r.date?r.date.slice(5).replace("-","/"):"待公告","day");
     if(r.date)day.append(el("span","週"+when.slice(-2,-1)));
@@ -382,10 +382,16 @@ function draw(){
     if(r.date){const n=Math.round((Date.parse(r.date)-Date.parse(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Taipei"})))/864e5);
       chips.append(el("span",n<0?"已結束":n===0?"🔥 就是今天":`⏱️ 倒數 ${n} 天`,n>=0&&n<=30?"chip soon":"chip"))}
     const st=r.signup||"";
-    if(/已截止|已額滿|已結束/.test(st))chips.append(el("span","報名截止","chip"));
-    else if(/報名中|受付中|開放報名/.test(st))chips.append(el("span","✅ 報名中","chip go"));
+    const v=r.verified;
+    if(v)chips.append(el("span",{open:"✅ 報名中（報名頁確認）",soon:"尚未開放（報名頁確認）",closed:"報名截止（報名頁確認）"}[v.status],v.status==="open"?"chip go":"chip"));
+    else chips.append(el("span","❓ 報名狀態未核對","chip"));
     body.append(a,el("div",[r.place&&"📍 "+r.place,r.distances.join(" / ")].filter(Boolean).join("｜"),"meta"),chips,
-      el("div",`報名（${r.source}）：${r.signup||"未註明"}${r.other?"｜"+r.other:""}`,"meta"));
+      el("div",v?`依據（${v.date} 查）：${v.line}`:r.source==="人工整理"?`人工整理：${r.signup||"未註明"}，請以官網為準`:`${r.source}轉載（未向主辦核對，可能過時）：${r.signup||"未註明"}${r.other?"｜"+r.other:""}`,"meta"));
+    if(r.official===false)body.append(el("div","⚠️ 沒有主辦或報名網址，點名稱會用 Google 搜尋","meta"));
+    const more=(t,u)=>{const x=el("a",t);x.href=u;x.target="_blank";x.rel="noopener";body.append(x,"　")};
+    if(!v&&r.found)body.append(el("div","🔎 "+r.found+"（未開啟原頁核對，請點進去確認）","meta"));
+    if(r.reg_page&&r.reg_page!==r.url)more("📝 報名頁",r.reg_page);
+    if(!v&&!r.reg_page&&r.category!=="major"&&r.category!=="japan")more("🔎 在伊貝特找","https://www.google.com/search?q="+encodeURIComponent("site:bao-ming.com "+r.name));
     if(r.category==="major"||r.category==="japan")body.append(review(r));
     $("list").append(row);
   }
@@ -461,6 +467,7 @@ def main():
         status.append("日本全馬讀取失敗")
         print("日本全馬失敗", e)
     races = sorted(races + abroad(extra), key=lambda o: (o["date"] or "9999", o["name"]))
+    verify.apply(races, today)
     note = (f"更新於 {today}｜{'、'.join(status)}，共 {len(races)} 場｜"
             "不保證完整，日期與報名狀態請以主辦單位公告為準")
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))

@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import calendar_file, dates, web, gear, photos
+from . import calendar_file, dates, web, gear, photos, verify
 
 ROOT = Path(__file__).resolve().parent.parent
 KEYWORDS = re.compile(r"報名|早鳥|抽籤|登記|額滿|簡章|截止")
@@ -32,6 +32,11 @@ def wanted(race, f):
 def informative(line):
     """濾掉「報名查詢」這類選單文字。"""
     return len(line) >= 10 or any(c.isdigit() for c in line) or "額滿" in line
+
+
+def link(url):
+    """轉載網站的整理頁不當成賽事連結附上。"""
+    return url if verify.official_url(url) else "（來源沒有提供主辦或報名網址）"
 
 
 def check_race(race, state, today, fetch):
@@ -84,7 +89,7 @@ def check_triathlon(state, today, fetch, manual):
             continue
         seen.append({"date": race["date"], "name": race["name"]})
         if not dates.ENDED.search(race["signup"]):
-            new.append(f"・{race['date']} {race['name']}\n　報名：{race['signup'] or '未註明'}\n　{race['url']}")
+            new.append(f"・{race['date']} {race['name']}\n　報名：{race['signup'] or '未註明'}（轉載，未核對）\n　{link(race['url'])}")
     for i in range(0, len(new), 8):
         messages.append("🏊 鐵人賽（報名狀態請點連結確認）\n" + "\n".join(new[i:i + 8]))
     for race in manual:
@@ -96,7 +101,7 @@ def check_triathlon(state, today, fetch, manual):
     return messages
 
 
-FIELDS = {"date": "日期", "place": "地點", "signup": "報名"}
+FIELDS = {"date": "日期", "place": "地點", "signup": "報名（轉載，未核對）"}
 
 
 def check_changes(state, today, fetch):
@@ -127,7 +132,7 @@ def check_changes(state, today, fetch):
             ended = dates.ENDED.search(now["signup"])
             if before is None:
                 if not twin and not ended:
-                    news.append(f"🆕 {x['name']}\n　{x['date']}｜{x['place']}\n　報名：{now['signup'] or '未註明'}\n　{x['url']}")
+                    news.append(f"🆕 {x['name']}\n　{x['date']}｜{x['place']}\n　報名：{now['signup'] or '未註明'}（{source}轉載，未核對）\n　{link(x['url'])}")
                 continue
             diff = [k for k in FIELDS if before[k] != now[k]]
             if twin:
@@ -136,7 +141,7 @@ def check_changes(state, today, fetch):
                 diff = []
             if diff:
                 lines = "\n".join(f"　{FIELDS[k]}：{before[k] or '未註明'} → {now[k] or '未註明'}" for k in diff)
-                changes.append(f"✏️ {x['name']}（{source}）\n{lines}\n　{x['url']}")
+                changes.append(f"✏️ {x['name']}（{source}）\n{lines}\n　{link(x['url'])}")
         if source == "跑者廣場":
             main_list = items
     cutoff = (today - timedelta(days=1)).isoformat()
