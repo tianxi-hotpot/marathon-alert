@@ -93,7 +93,7 @@
   },
   "https://www.khm.com.tw": {
    "seen": [],
-   "fails": 7
+   "fails": 8
   },
   "https://www.sportsnet.org.tw/": {
    "seen": [
@@ -1269,6 +1269,13 @@
   "the5krunner"
  ],
  "gear_news": [
+  {
+   "title": "This is Mizuno's best racing shoe (but you can't buy it)",
+   "url": "https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-96-review/",
+   "date": "2026-12-29",
+   "source": "Believe in the Run",
+   "kind": "road"
+  },
   {
    "title": "Here's what makes the Saucony Guide 20 a top pick for walkers",
    "url": "https://believeintherun.com/shoe-reviews/saucony-guide-20-review/",
