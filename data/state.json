@@ -93,7 +93,7 @@
   },
   "https://www.khm.com.tw": {
    "seen": [],
-   "fails": 11
+   "fails": 12
   },
   "https://www.sportsnet.org.tw/": {
    "seen": [
@@ -403,7 +403,7 @@
   "跑者廣場|2027 真武山翡翠水庫超級馬拉松": {
    "date": "2027-02-10",
    "place": "新北市新店區真武山受玄宮",
-   "signup": "12月05日 ~ 1月15日"
+   "signup": "12月05日 ~ 12月31日"
   },
   "跑者廣場|2027 臺南保生盃全國馬拉松": {
    "date": "2027-02-14",
@@ -513,12 +513,12 @@
   "跑者廣場|2027 追飛機路跑": {
    "date": "2027-03-07",
    "place": "桃園市大園區客運園區工三公園",
-   "signup": "~ 12月30日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 扶輪公益路跑｜快樂奔跑・健康加倍": {
    "date": "2027-03-07",
    "place": "臺北市中山區美堤河濱公園",
-   "signup": "10月01日 ~ 12月30日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 LAVA 玩賽樂園|2027-03-12": {
    "date": "2027-03-12",
@@ -563,7 +563,7 @@
   "跑者廣場|2027 高美濕地馬拉松": {
    "date": "2027-03-14",
    "place": "臺中市清水區臺中區漁會第二停車場",
-   "signup": "10月01日 ~ 12月31日"
+   "signup": "10月01日 ~ 1月10日"
   },
   "跑者廣場|2027 鳳山跑三校越野馬拉松": {
    "date": "2027-03-14",
@@ -1259,6 +1259,21 @@
    "date": "2027-05-29",
    "place": "冬山火車站橋下",
    "signup": "~ 4月15日"
+  },
+  "跑者廣場|2027 ELLE RUN With Style": {
+   "date": "2027-04-17",
+   "place": "大佳河濱公園8號水門圓形廣場",
+   "signup": "~ 2月19日"
+  },
+  "跑者廣場|2027專鑄不凡-SIMHOPE x 大腳丫全國馬拉松接力賽": {
+   "date": "2027-07-04",
+   "place": "台中市都會公園",
+   "signup": ""
+  },
+  "跑者廣場|2027桃園半程馬拉松 石門水庫楓半馬": {
+   "date": "2027-12-05",
+   "place": "桃園市大溪區石門水庫南苑停車場",
+   "signup": ""
   }
  },
  "gear_sources": [
@@ -1269,6 +1284,13 @@
   "the5krunner"
  ],
  "gear_news": [
+  {
+   "title": "Indie App Spotlight: Rocket Launch Countdown shows Garmin owners where to look",
+   "url": "https://the5krunner.com/2026/12/30/rocket-launch-countdown-garmin/",
+   "date": "2026-12-30",
+   "source": "the5krunner",
+   "kind": "watch"
+  },
   {
    "title": "Mizuno Hyperwarp Pure 2 Review: Pure, unfiltered fun",
    "url": "https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-pure-2-review/",
