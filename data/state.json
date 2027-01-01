@@ -93,7 +93,7 @@
   },
   "https://www.khm.com.tw": {
    "seen": [],
-   "fails": 12
+   "fails": 13
   },
   "https://www.sportsnet.org.tw/": {
    "seen": [
@@ -285,11 +285,6 @@
   }
  ],
  "races": {
-  "跑者廣場|第十三屆赤足(BAREFOOT)馬拉松完成賽": {
-   "date": "2026-12-30",
-   "place": "雲林縣虎尾鎮國立虎尾科技大學",
-   "signup": "已截止"
-  },
   "跑者廣場|2027 屏東風域曙光路跑": {
    "date": "2027-01-01",
    "place": "屏東縣滿州鄉佳樂水風景區",
@@ -393,7 +388,7 @@
   "跑者廣場|2027 芎林路跑嘉年華": {
    "date": "2027-01-30",
    "place": "新竹縣芎林鄉公三運動公園",
-   "signup": "11月11日 ~ 12月31日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 木架山馬拉松暨尾牙馬": {
    "date": "2027-01-31",
@@ -403,7 +398,7 @@
   "跑者廣場|2027 真武山翡翠水庫超級馬拉松": {
    "date": "2027-02-10",
    "place": "新北市新店區真武山受玄宮",
-   "signup": "12月05日 ~ 12月31日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 臺南保生盃全國馬拉松": {
    "date": "2027-02-14",
@@ -413,7 +408,7 @@
   "跑者廣場|2027 第四屆仁愛鄉賽德克櫻花季馬拉松": {
    "date": "2027-02-14",
    "place": "南投縣仁愛鄉春陽村第四班櫻花大道",
-   "signup": "~ 12月31日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 臺北超級馬拉松": {
    "date": "2027-02-19",
@@ -453,17 +448,17 @@
   "跑者廣場|2027 耀動高樹六堆騰飛馬拉松": {
    "date": "2027-02-27",
    "place": "屏東縣高樹鄉新豐親水公園",
-   "signup": "11月15日 ~ 12月31日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 臺北長跑扶輪社長明賞超馬盃50公里挑戰賽": {
    "date": "2027-02-27",
    "place": "臺北市松山區臺北田徑場",
-   "signup": "10月15日 ~ 12月31日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 浪漫台三~戀戀大湖草莓文化嘉年華馬拉松": {
    "date": "2027-02-27",
    "place": "苗栗縣大湖鄉酒莊對面廣場",
-   "signup": "10月01日 ~ 12月31日"
+   "signup": "已截止"
   },
   "跑者廣場|第十屆奮起雲擁_大華公路159甲經典百K馬拉松挑戰賽": {
    "date": "2027-02-28",
@@ -613,7 +608,7 @@
   "跑者廣場|2027 集集濁水溪半程國際馬拉松": {
    "date": "2027-03-21",
    "place": "南投縣集集鎮集集火車站",
-   "signup": "10月15日 ~ 12月31日"
+   "signup": "已截止"
   },
   "跑者廣場|Action Asia X-Trail 貓空越野賽": {
    "date": "2027-03-21",
@@ -633,7 +628,7 @@
   "跑者廣場|2027 台灣世界展望會Global 6K for Water": {
    "date": "2027-03-27",
    "place": "臺北市中山區大佳河濱公園(巨蛋廣場)",
-   "signup": "10月19日 ~ 12月31日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 柚花追香半程馬拉松-瑞穗星光夜跑": {
    "date": "2027-03-27",
@@ -748,7 +743,7 @@
   "跑者廣場|2027 RUN FOR FUTURE 第五屆順發x港都公益路跑": {
    "date": "2027-04-18",
    "place": "高雄市鹽埕區港灣文化廊帶(駁二x高流)",
-   "signup": "10月01日 ~ 12月31日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 新北市鐵道馬拉松接力賽": {
    "date": "2027-04-18",
@@ -1284,6 +1279,20 @@
   "the5krunner"
  ],
  "gear_news": [
+  {
+   "title": "We're not really sure who should run in Mizuno's $200 race day shoe",
+   "url": "https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-racer-review/",
+   "date": "2026-12-31",
+   "source": "Believe in the Run",
+   "kind": "road"
+  },
+  {
+   "title": "Dom Layfield''s In-Depth adidas Terrex Agravic Speed Ultra EVO Review with 7 Comparisons",
+   "url": "https://www.roadtrailrun.com/2026/12/dom-layfields-in-depth-adidas-terrex.html",
+   "date": "2026-12-31",
+   "source": "RoadTrailRun",
+   "kind": "trail"
+  },
   {
    "title": "Indie App Spotlight: Rocket Launch Countdown shows Garmin owners where to look",
    "url": "https://the5krunner.com/2026/12/30/rocket-launch-countdown-garmin/",
