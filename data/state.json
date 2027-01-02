@@ -93,7 +93,7 @@
   },
   "https://www.khm.com.tw": {
    "seen": [],
-   "fails": 13
+   "fails": 14
   },
   "https://www.sportsnet.org.tw/": {
    "seen": [
@@ -473,7 +473,7 @@
   "跑者廣場|2027 竹東櫻花馬拉松": {
    "date": "2027-02-28",
    "place": "新竹縣竹東鎮幾散竹東",
-   "signup": "~ 1月01日"
+   "signup": "已截止"
   },
   "跑者廣場|2027 屏東玉皇宮三陽開泰路跑": {
    "date": "2027-03-01",
@@ -873,12 +873,12 @@
   "RaceLink|2027風域曙光路跑活動 - 國境之南迎第一道曙光": {
    "date": "2027-01-01",
    "place": "屏東縣",
-   "signup": "報名中"
+   "signup": "已截止"
   },
   "RaceLink|2027 屏東風域曙光路跑": {
    "date": "2027-01-01",
    "place": "屏東縣",
-   "signup": "報名中"
+   "signup": "已截止"
   },
   "RaceLink|2027 SUPERACE 野馬越野系列賽 冬嶺野馬": {
    "date": "2027-01-03",
@@ -1269,6 +1269,16 @@
    "date": "2027-12-05",
    "place": "桃園市大溪區石門水庫南苑停車場",
    "signup": ""
+  },
+  "跑者廣場|田中馬運動小鎮「田水集超半馬」": {
+   "date": "2027-04-11",
+   "place": "彰化田中穀倉起義(彰化縣田中鎮興工路315號)",
+   "signup": ""
+  },
+  "跑者廣場|2027台灣米倉田中馬拉松": {
+   "date": "2027-11-14",
+   "place": "彰化縣田中鎮景崧文化教育園區",
+   "signup": "6月02日 ~"
   }
  },
  "gear_sources": [
@@ -1279,6 +1289,20 @@
   "the5krunner"
  ],
  "gear_news": [
+  {
+   "title": "If we had to pick one Mizuno race day shoe, it would be this one",
+   "url": "https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-elite-2-review/",
+   "date": "2027-01-01",
+   "source": "Believe in the Run",
+   "kind": "road"
+  },
+  {
+   "title": "Saucony Ride 20 Review: All is Well! No Messing with the Fine Ride!",
+   "url": "https://www.roadtrailrun.com/2027/01/saucony-ride-20-review-all-is-well-no.html",
+   "date": "2027-01-01",
+   "source": "RoadTrailRun",
+   "kind": "road"
+  },
   {
    "title": "We're not really sure who should run in Mizuno's $200 race day shoe",
    "url": "https://believeintherun.com/shoe-reviews/mizuno-hyperwarp-racer-review/",
